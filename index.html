@@ -270,6 +270,17 @@
     <div class="mios" id="mios"></div>
   </div>
 
+  <div class="panel">
+    <label class="tit">Copia de seguridad</label>
+    <p style="font-size:.83rem;color:var(--tenue);line-height:1.45;margin-bottom:.8rem">Tu progreso y tus confundibles viven solo en este navegador. Exporta un archivo para guardarlos o para llevarlos a otro dispositivo.</p>
+    <div class="botones">
+      <button class="btn-sec" id="btnExportar">Exportar progreso</button>
+      <button class="btn-sec" id="btnImportar">Importar progreso</button>
+    </div>
+    <input type="file" id="inImportar" accept="application/json,.json" style="display:none">
+    <p id="msgCopia" style="font-size:.83rem;color:var(--tenue);margin-top:.7rem"></p>
+  </div>
+
   <footer>
     Local y sin conexión · basado en los objetivos del SY0-701<br>
     <code>&gt; la palabra clave decide la respuesta</code>
@@ -517,7 +528,7 @@ var CATALOGO = [
        clave:"<b>Autorización</b>: define permisos sobre recursos.",
        contra:"La <b>autenticación</b> ya pasó: era el paso de demostrar identidad."}},
 
-  {d:"d3",
+  {d:"d4",
    esc:"Permissions are granted according to job function: 'accountant', 'administrator'.",
    ops:["RBAC","ABAC"], ok:0,
    clave:"<b>RBAC</b>: access based on <b>roles</b> (the job defines the access).",
@@ -527,7 +538,7 @@ var CATALOGO = [
        clave:"<b>RBAC</b>: control basado en <b>roles</b> (el puesto define el acceso).",
        contra:"<b>ABAC</b> usa <b>atributos</b> (hora, ubicación, dispositivo): más granular y dinámico."}},
 
-  {d:"d3",
+  {d:"d4",
    esc:"Password plus a code from your phone: two proofs from different categories.",
    ops:["MFA","SSO"], ok:0,
    clave:"<b>MFA</b>: several distinct <b>factors</b> (something you know / have / are).",
@@ -549,12 +560,12 @@ var CATALOGO = [
 
   {d:"d3",
    esc:"A network segment hosting internet-facing servers, isolated from the internal network.",
-   ops:["DMZ","VLAN"], ok:0,
-   clave:"<b>DMZ</b>: exposed intermediate zone; protects the internal network if those servers fall.",
+   ops:["Screened subnet (DMZ)","VLAN"], ok:0,
+   clave:"<b>Screened subnet</b> (the SY0-701 name for the old <b>DMZ</b>): exposed intermediate zone; protects the internal network if those servers fall.",
    contra:"<b>VLAN</b> is internal logical segmentation; it does not imply internet exposure.",
    es:{esc:"Segmento de red donde se colocan los servidores accesibles desde internet, aislados de la red interna.",
-       ops:["DMZ","VLAN"],
-       clave:"<b>DMZ</b>: zona intermedia expuesta; protege la red interna si caen esos servidores.",
+       ops:["Screened subnet (DMZ)","VLAN"],
+       clave:"<b>Screened subnet</b> (el nombre que usa el SY0-701 para la antigua <b>DMZ</b>): zona intermedia expuesta; protege la red interna si caen esos servidores.",
        contra:"<b>VLAN</b> es segmentación lógica interna, no implica exposición a internet."}},
 
   // ---------- Domain 4: security operations ----------
@@ -619,16 +630,16 @@ var CATALOGO = [
        contra:"<b>Contención</b> es frenar la propagación (aislar el equipo), sin limpiar todavía."}},
 
   {d:"d4",
-   esc:"The correct order of the incident response phases according to NIST.",
-   ops:["Preparation → Detection → Containment → Eradication → Recovery → Lessons learned","Detection → Preparation → Eradication → Containment → Recovery"], ok:0,
-   clave:"Preparation, Detection and analysis, Containment, Eradication, Recovery, Lessons learned.",
-   contra:"<b>Preparation</b> always comes first (before the incident) and <b>lessons learned</b> always closes.",
-   es:{esc:"Orden correcto de las fases de respuesta a incidentes según NIST.",
-       ops:["Preparación → Detección → Contención → Erradicación → Recuperación → Lecciones","Detección → Preparación → Erradicación → Contención → Recuperación"],
-       clave:"Preparación, Detección y análisis, Contención, Erradicación, Recuperación, Lecciones aprendidas.",
-       contra:"La <b>preparación</b> siempre va primero (antes del incidente) y <b>lecciones</b> siempre cierra."}},
+   esc:"The correct order of the incident response steps as listed in the SY0-701 objectives.",
+   ops:["Preparation → Detection → Analysis → Containment → Eradication → Recovery → Lessons learned","Preparation → Detection → Analysis → Eradication → Containment → Recovery → Lessons learned","Detection → Analysis → Preparation → Containment → Eradication → Recovery → Lessons learned"], ok:0,
+   clave:"Seven steps. The pair that gets swapped is <b>Containment before Eradication</b>: first stop the spread, then clean up.",
+   contra:"<b>Preparation</b> always comes first (before any incident) and <b>lessons learned</b> always closes. NIST SP 800-61 groups the same work into 4 phases; CompTIA lists 7 steps.",
+   es:{esc:"Orden correcto de los pasos de respuesta a incidentes tal como los listan los objetivos del SY0-701.",
+       ops:["Preparación → Detección → Análisis → Contención → Erradicación → Recuperación → Lecciones aprendidas","Preparación → Detección → Análisis → Erradicación → Contención → Recuperación → Lecciones aprendidas","Detección → Análisis → Preparación → Contención → Erradicación → Recuperación → Lecciones aprendidas"],
+       clave:"Siete pasos. La pareja que se intercambia es <b>Contención antes que Erradicación</b>: primero frenas la propagación, luego limpias.",
+       contra:"La <b>preparación</b> siempre va primero (antes de cualquier incidente) y las <b>lecciones aprendidas</b> siempre cierran. NIST SP 800-61 agrupa el mismo trabajo en 4 fases; CompTIA lista 7 pasos."}},
 
-  {d:"d4",
+  {d:"d3",
    esc:"It copies only what changed since the last full backup; restoring needs the full plus the latest one.",
    ops:["Incremental","Differential"], ok:1,
    clave:"<b>Differential</b>: grows each day, but restoring needs only <b>full + latest differential</b>.",
@@ -699,7 +710,7 @@ var CATALOGO = [
        clave:"<b>Transferencia</b>: pasas el impacto económico a un tercero (seguro, proveedor).",
        contra:"<b>Aceptar</b> sería asumirlo sin hacer nada. Las otras: <b>mitigar</b> (reducir) y <b>evitar</b> (no hacer la actividad)."}},
 
-  {d:"d5",
+  {d:"d1",
    esc:"A legacy system cannot be patched, so you isolate it in a VLAN with restricted access.",
    ops:["Compensating control","Standard preventive control"], ok:0,
    clave:"<b>Compensating</b>: an alternative measure when the ideal control (patching) <b>is not feasible</b>.",
@@ -888,8 +899,8 @@ var CATALOGO = [
   {d:"d5",
    esc:"Which formula correctly calculates the Annualized Loss Expectancy?",
    ops:["AV × EF","SLE × ARO","AV × ARO"], ok:1,
-   clave:"<b>ALE = SLE × ARO</b>: annualizas la pérdida que ya calculaste por incidente.",
-   contra:"<b>AV × EF</b> te da el SLE, un paso antes — todavía sin anualizar. <b>AV × ARO</b> se salta el EF por completo y mezcla los términos equivocados.",
+   clave:"<b>ALE = SLE × ARO</b>: you annualize the loss you already calculated per incident.",
+   contra:"<b>AV × EF</b> gives you the SLE, one step earlier — not yet annualized. <b>AV × ARO</b> skips the EF entirely and mixes the wrong terms.",
    es:{esc:"¿Qué fórmula calcula correctamente el ALE (Annualized Loss Expectancy)?",
        ops:["AV × EF","SLE × ARO","AV × ARO"],
        clave:"<b>ALE = SLE × ARO</b>: anualizas la pérdida que ya calculaste por incidente.",
@@ -999,11 +1010,11 @@ var CATALOGO = [
        contra:"<b>RBAC</b> solo asigna permisos según un rol de trabajo estático; no añade por sí mismo límites de tiempo ni supervisión extra al acceso privilegiado como sí hace PAM."}},
 
   {d:"d4",
-   esc:"The company owns the device and chose the model, but the employee got to pick which model from a short approved list before it was issued to them.",
+   esc:"The company owns the device, but before it was issued the employee got to pick which model from a short approved list.",
    ops:["BYOD (Bring Your Own Device)","COPE (Corporate-Owned, Personally Enabled)","CYOD (Choose Your Own Device)"], ok:2,
-   clave:"<b>CYOD</b>: la empresa lo posee, pero el empleado <b>elige</b> de un catálogo aprobado antes de que se lo asignen.",
-   contra:"En <b>BYOD</b> el empleado es dueño del dispositivo desde el principio. En <b>COPE</b> la empresa lo posee y elige el modelo — el empleado no elige, solo obtiene derecho a uso personal además del laboral.",
-   es:{esc:"La empresa es dueña del dispositivo y eligió el modelo, pero el empleado pudo elegir qué modelo dentro de una lista aprobada corta antes de que se lo entregaran.",
+   clave:"<b>CYOD</b>: the company owns it, but the employee <b>chooses</b> from an approved catalogue before it is issued.",
+   contra:"In <b>BYOD</b> the employee owns the device from the start. In <b>COPE</b> the company owns it and picks the model — the employee does not choose, they just get personal use on top of work use.",
+   es:{esc:"La empresa es dueña del dispositivo, pero antes de entregárselo el empleado pudo elegir qué modelo dentro de una lista aprobada corta.",
        ops:["BYOD (trae tu propio dispositivo)","COPE (propiedad corporativa, uso personal habilitado)","CYOD (elige tu dispositivo)"],
        clave:"<b>CYOD</b>: la empresa lo posee, pero el empleado <b>elige</b> de un catálogo aprobado antes de que se lo asignen.",
        contra:"En <b>BYOD</b> el empleado es dueño del dispositivo desde el principio. En <b>COPE</b> la empresa lo posee y elige el modelo — el empleado no elige, solo obtiene derecho a uso personal además del laboral."}},
@@ -1032,8 +1043,8 @@ var CATALOGO = [
   {d:"d3",
    esc:"Data sitting encrypted on a laptop's hard drive, not currently being read or transmitted anywhere.",
    ops:["Data at rest","Data in transit","Data in use"], ok:0,
-   clave:"<b>Data at rest</b>: datos almacenados, sin moverse. Se protege típicamente con cifrado de disco o de base de datos.",
-   contra:"<b>Data in transit</b> se mueve por una red (se protege con TLS/VPN). <b>Data in use</b> se está procesando activamente en memoria (lo más difícil de proteger — requiere cosas como enclaves seguros).",
+   clave:"<b>Data at rest</b>: stored data, not moving. Typically protected with disk or database encryption.",
+   contra:"<b>Data in transit</b> is moving across a network (protected with TLS/VPN). <b>Data in use</b> is being actively processed in memory (the hardest to protect — it needs things like secure enclaves).",
    es:{esc:"Datos guardados y cifrados en el disco duro de un portátil, que ahora mismo no se están leyendo ni transmitiendo a ningún sitio.",
        ops:["Datos en reposo","Datos en tránsito","Datos en uso"],
        clave:"<b>Datos en reposo</b>: datos almacenados, sin moverse. Se protegen típicamente con cifrado de disco o de base de datos.",
@@ -1042,8 +1053,8 @@ var CATALOGO = [
   {d:"d3",
    esc:"A payment system replaces a customer's real credit card number with a randomly generated value that has no mathematical relationship to the original; the real number is stored separately in a secure vault and can only be retrieved by looking it up there.",
    ops:["Tokenization","Data masking","Obfuscation","Encryption"], ok:0,
-   clave:"<b>Tokenization</b>: el valor sustituto <b>no tiene relación matemática</b> con el original — es solo una referencia a un almacén seguro, no algo que se revierta con una clave.",
-   contra:"El <b>cifrado</b> es reversible con una clave, usando matemáticas. El <b>enmascaramiento</b> suele ocultar parte del dato para mostrarlo (solo los últimos 4 dígitos), sin un almacén separado. La <b>ofuscación</b> es el término general para dificultar que se entienda un dato — la tokenización, el enmascaramiento y el cifrado son formas concretas de hacerlo.",
+   clave:"<b>Tokenization</b>: the substitute value has <b>no mathematical relationship</b> to the original — it is only a reference into a secure vault, not something you reverse with a key.",
+   contra:"<b>Encryption</b> is reversible with a key, using mathematics. <b>Data masking</b> usually hides part of the value for display (only the last 4 digits), with no separate vault. <b>Obfuscation</b> is the general term for making data hard to understand — tokenization, masking and encryption are specific ways of doing it.",
    es:{esc:"Un sistema de pago sustituye el número real de la tarjeta de un cliente por un valor generado al azar sin relación matemática con el original; el número real se guarda aparte en un almacén seguro y solo se puede recuperar consultándolo allí.",
        ops:["Tokenización","Enmascaramiento de datos","Ofuscación","Cifrado"],
        clave:"La <b>tokenización</b>: el valor sustituto <b>no tiene relación matemática</b> con el original — es solo una referencia a un almacén seguro, no algo que se revierta con una clave.",
@@ -1063,8 +1074,8 @@ var CATALOGO = [
   {d:"d1",
    esc:"A single decoy database record — a fake customer entry that should never legitimately be accessed — is planted so that any query touching it immediately triggers an alert.",
    ops:["Honeypot","Honeynet","Honeyfile","Honeytoken"], ok:3,
-   clave:"Un <b>honeytoken</b> es un dato señuelo (un registro falso, una credencial, una clave de API) — no un sistema entero — cuyo uso es en sí mismo la alerta.",
-   contra:"Un <b>honeypot</b> es un sistema señuelo completo. Una <b>honeynet</b> es una red señuelo entera formada por varios honeypots. Un <b>honeyfile</b> es un archivo señuelo pensado para parecer atractivo. Los cuatro funcionan igual —nadie legítimo debería tocarlos— pero difieren en qué es el cebo: un sistema, una red, un archivo o un dato.",
+   clave:"A <b>honeytoken</b> is a decoy piece of data (a fake record, credential or API key) — not a whole system — whose use is itself the alert.",
+   contra:"A <b>honeypot</b> is a complete decoy system. A <b>honeynet</b> is a whole decoy network made of several honeypots. A <b>honeyfile</b> is a decoy file made to look attractive. All four work the same way — nobody legitimate should touch them — but differ in what the bait is: a system, a network, a file or a piece of data.",
    es:{esc:"Se planta un único registro señuelo en una base de datos —una ficha de cliente falsa que nunca debería consultarse de forma legítima— para que cualquier consulta que la toque dispare una alerta al instante.",
        ops:["Honeypot","Honeynet","Honeyfile","Honeytoken"],
        clave:"Un <b>honeytoken</b> es un dato señuelo (un registro falso, una credencial, una clave de API) — no un sistema entero — cuyo uso es en sí mismo la alerta.",
@@ -1084,8 +1095,8 @@ var CATALOGO = [
   {d:"d5",
    esc:"A marketing company is hired by a retailer to send promotional emails on its behalf, using the retailer's customer list, strictly following the retailer's instructions about how that data may be used.",
    ops:["Data owner","Data controller","Data processor","Data custodian"], ok:2,
-   clave:"Un <b>data processor</b> (encargado del tratamiento) maneja datos <b>por cuenta de</b> y <b>bajo las instrucciones de</b> otra parte — no decide para qué ni cómo se usan, solo ejecuta.",
-   contra:"El <b>data controller</b> (responsable del tratamiento, aquí el comercio) decide los fines y los medios del tratamiento. El <b>data owner</b> responde por un conjunto de datos concreto dentro de la organización (suele ser un rol de negocio, no un tercero). El <b>data custodian</b> se ocupa de la custodia técnica del día a día (copias de seguridad, controles de acceso), no de la responsabilidad legal.",
+   clave:"A <b>data processor</b> handles data <b>on behalf of</b> and <b>under the instructions of</b> another party — it does not decide why or how the data is used, it only executes.",
+   contra:"The <b>data controller</b> (here, the retailer) decides the purposes and means of the processing. The <b>data owner</b> is accountable for a specific data set inside the organization (usually a business role, not a third party). The <b>data custodian</b> handles day-to-day technical care (backups, access controls), not the legal responsibility.",
    es:{esc:"Una empresa de marketing es contratada por un comercio para enviar correos promocionales en su nombre, usando la lista de clientes del comercio, siguiendo estrictamente sus instrucciones sobre cómo se pueden usar esos datos.",
        ops:["Data owner (propietario)","Data controller (responsable)","Data processor (encargado)","Data custodian (custodio)"],
        clave:"Un <b>data processor</b> (encargado del tratamiento) maneja datos <b>por cuenta de</b> y <b>bajo las instrucciones de</b> otra parte — no decide para qué ni cómo se usan, solo ejecuta.",
@@ -1094,12 +1105,720 @@ var CATALOGO = [
   {d:"d5",
    esc:"The testing team is given full documentation, network diagrams, and even source code access before starting the engagement, to simulate an attacker with complete internal knowledge.",
    ops:["Known environment (white box)","Unknown environment (black box)","Partially known environment (gray box)"], ok:0,
-   clave:"<b>Known environment</b> (white box): los testers arrancan con información completa — lo contrario de simular a un atacante externo desde cero.",
-   contra:"<b>Unknown environment</b> (black box) no da nada de antemano, simulando a un atacante externo real. <b>Partially known</b> (gray box) queda en medio: algo de información, como las credenciales de un usuario normal, pero no todo.",
+   clave:"<b>Known environment</b> (white box): the testers start with full information — the opposite of simulating an outside attacker from scratch.",
+   contra:"<b>Unknown environment</b> (black box) gives nothing in advance, simulating a real external attacker. <b>Partially known</b> (gray box) sits in between: some information, such as a normal user's credentials, but not everything.",
    es:{esc:"Al equipo de pruebas se le entrega documentación completa, diagramas de red e incluso acceso al código fuente antes de empezar, para simular a un atacante con conocimiento interno total.",
        ops:["Entorno conocido (caja blanca)","Entorno desconocido (caja negra)","Entorno parcialmente conocido (caja gris)"],
        clave:"<b>Entorno conocido</b> (caja blanca): el equipo arranca con información completa — lo contrario de simular a un atacante externo desde cero.",
-       contra:"<b>Entorno desconocido</b> (caja negra) no da nada de antemano, simulando a un atacante externo real. <b>Parcialmente conocido</b> (caja gris) queda en medio: algo de información, como las credenciales de un usuario normal, pero no todo."}}
+       contra:"<b>Entorno desconocido</b> (caja negra) no da nada de antemano, simulando a un atacante externo real. <b>Parcialmente conocido</b> (caja gris) queda en medio: algo de información, como las credenciales de un usuario normal, pero no todo."}},
+
+  // ---------- ExamCompass Test 1: Security Controls, no repudio, AAA ----------
+  {d:"d1",
+   esc:"A security control implemented through technology and enforced automatically by computer systems, sometimes called a logical control.",
+   ops:["Technical","Physical","Operational","Managerial"], ok:0,
+   clave:"<b>Technical</b> (logical) controls are <b>executed by systems</b>: firewalls, encryption, antivirus, IDS.",
+   contra:"<b>Physical</b> controls protect <b>material assets</b> (fences, locks, guards). <b>Operational</b> ones are carried out <b>by people</b> day to day. <b>Managerial</b> (administrative) ones are written policies and risk decisions.",
+   es:{esc:"Un control de seguridad implementado con tecnología y aplicado automáticamente por sistemas informáticos, a veces llamado control lógico.",
+       ops:["Técnico","Físico","Operacional","Gerencial"],
+       clave:"Los controles <b>técnicos</b> (lógicos) los <b>ejecutan los sistemas</b>: firewalls, cifrado, antivirus, IDS.",
+       contra:"Los <b>físicos</b> protegen <b>activos materiales</b> (vallas, cerraduras, guardias). Los <b>operacionales</b> los ejecutan <b>personas</b> en el día a día. Los <b>gerenciales</b> (administrativos) son políticas escritas y decisiones de riesgo."}},
+
+  {d:"d1",
+   esc:"A network sensor automatically inspects traffic and raises alerts on suspicious patterns. Which control category is it?",
+   ops:["Technical","Operational"], ok:0,
+   clave:"If a <b>machine</b> does the work (IDS, firewall, encryption), it is <b>technical</b>, even if a person reads the alert later.",
+   contra:"<b>Operational</b> controls are routines people perform: configuration management, patch management, backups, security guards.",
+   es:{esc:"Un sensor de red inspecciona el tráfico automáticamente y lanza alertas ante patrones sospechosos. ¿Qué categoría de control es?",
+       ops:["Técnico","Operacional"],
+       clave:"Si el trabajo lo hace una <b>máquina</b> (IDS, firewall, cifrado), es <b>técnico</b>, aunque luego una persona lea la alerta.",
+       contra:"Los <b>operacionales</b> son rutinas que ejecutan personas: gestión de configuración, gestión de parches, backups, guardias de seguridad."}},
+
+  {d:"d1",
+   esc:"The IT team follows a monthly routine to apply patches and keep every server aligned with its approved baseline configuration.",
+   ops:["Operational","Managerial","Technical"], ok:0,
+   clave:"<b>Operational</b>: day-to-day procedures <b>performed by people</b> to keep equipment working as specified: patch management, configuration management, backups.",
+   contra:"<b>Managerial</b> controls decide and document (policies, risk assessments) but don't run the routine. <b>Technical</b> would be a tool enforcing it automatically, not the team's process.",
+   es:{esc:"El equipo de IT sigue una rutina mensual para aplicar parches y mantener cada servidor alineado con su configuración base aprobada.",
+       ops:["Operacional","Gerencial","Técnico"],
+       clave:"<b>Operacional</b>: procedimientos del día a día <b>ejecutados por personas</b> para que los equipos funcionen como se especificó: gestión de parches, de configuración, backups.",
+       contra:"Los <b>gerenciales</b> deciden y documentan (políticas, evaluaciones de riesgo), pero no ejecutan la rutina. Un <b>técnico</b> sería una herramienta aplicándolo sola, no el proceso del equipo."}},
+
+  {d:"d1",
+   esc:"Leadership evaluates which risks the company faces and documents how each one will be handled.",
+   ops:["Managerial","Operational"], ok:0,
+   clave:"<b>Managerial</b> (administrative): focused on <b>managing risk</b> and documented in <b>written policies</b>: risk assessments, security policies.",
+   contra:"<b>Operational</b> controls execute the day-to-day routine (backups, patching, guards). Deciding and documenting = managerial; doing = operational.",
+   es:{esc:"La dirección evalúa a qué riesgos se enfrenta la empresa y documenta cómo se tratará cada uno.",
+       ops:["Gerencial","Operacional"],
+       clave:"<b>Gerencial</b> (administrativo): centrado en <b>gestionar el riesgo</b> y documentado en <b>políticas escritas</b>: evaluaciones de riesgo, políticas de seguridad.",
+       contra:"Los <b>operacionales</b> ejecutan la rutina diaria (backups, parches, guardias). Decidir y documentar = gerencial; hacer = operacional."}},
+
+  {d:"d1",
+   esc:"A weekly vulnerability scan reports three unpatched servers. It doesn't block or fix anything.",
+   ops:["Detective control","Preventive control","Corrective control"], ok:0,
+   clave:"<b>Detective</b>: it <b>finds and reports</b>. Log monitoring, security audits, vulnerability scanning, IDS, CCTV.",
+   contra:"<b>Preventive</b> would stop the attack beforehand (firewall, encryption). <b>Corrective</b> would fix the damage afterward (patching, restoring backups).",
+   es:{esc:"Un escaneo semanal de vulnerabilidades informa de tres servidores sin parchear. No bloquea ni arregla nada.",
+       ops:["Control detectivo","Control preventivo","Control correctivo"],
+       clave:"<b>Detectivo</b>: <b>encuentra e informa</b>. Monitorización de logs, auditorías de seguridad, escaneo de vulnerabilidades, IDS, CCTV.",
+       contra:"Un <b>preventivo</b> frenaría el ataque antes (firewall, cifrado). Un <b>correctivo</b> arreglaría el daño después (parchear, restaurar backups)."}},
+
+  {d:"d1",
+   esc:"After a ransomware infection, the team activates the incident response plan to contain the attack and restore operations.",
+   ops:["Directive control","Corrective control","Detective control"], ok:1,
+   clave:"<b>Executing</b> an IRP or DRP to recover after an incident is <b>corrective</b>: it acts after the fact to repair.",
+   contra:"The IRP <b>as a written document</b> telling people what to do is <b>directive</b> (like an AUP). The paper directs; executing it corrects. <b>Detective</b> would only notice the infection.",
+   es:{esc:"Tras una infección de ransomware, el equipo activa el plan de respuesta a incidentes para contener el ataque y restaurar la operación.",
+       ops:["Control directivo","Control correctivo","Control detectivo"],
+       clave:"<b>Ejecutar</b> un IRP o DRP para recuperarse tras un incidente es <b>correctivo</b>: actúa después para reparar.",
+       contra:"El IRP <b>como documento escrito</b> que dice a la gente qué hacer es <b>directivo</b> (como una AUP). El papel dirige; ejecutarlo corrige. Un <b>detectivo</b> solo notaría la infección."}},
+
+  {d:"d1",
+   esc:"Main power fails and a generator keeps the data center running until the utility supply returns.",
+   ops:["Compensating control","Corrective control","Preventive control"], ok:0,
+   clave:"<b>Compensating</b>: an <b>alternative</b> that covers for a control or resource that has failed or can't be used, like backup power.",
+   contra:"<b>Corrective</b> would repair the original problem (fixing the power supply). <b>Preventive</b> would stop the outage from happening. The generator does neither: it <b>substitutes</b>.",
+   es:{esc:"Cae el suministro eléctrico y un generador mantiene el centro de datos funcionando hasta que vuelve la corriente.",
+       ops:["Control compensatorio","Control correctivo","Control preventivo"],
+       clave:"<b>Compensatorio</b>: una <b>alternativa</b> que cubre un control o recurso que ha fallado o no se puede usar, como la energía de respaldo.",
+       contra:"Un <b>correctivo</b> repararía el problema original (arreglar el suministro). Un <b>preventivo</b> evitaría el corte. El generador no hace ninguna de las dos: <b>sustituye</b>."}},
+
+  {d:"d1",
+   esc:"Five administrators log in with the same 'admin' credentials. When a critical file is deleted, the logs can't show who did it. Which account type causes this?",
+   ops:["Guest account","Shared account","Service account"], ok:1,
+   clave:"A <b>shared account</b> breaks <b>non-repudiation</b>: several people behind one identity, so no action can be tied to one individual.",
+   contra:"A <b>guest</b> account is risky for its weak restrictions, but non-repudiation questions point to shared accounts. A <b>service</b> account is used by an application, not by people.",
+   es:{esc:"Cinco administradores inician sesión con las mismas credenciales 'admin'. Cuando se borra un archivo crítico, los logs no pueden mostrar quién fue. ¿Qué tipo de cuenta lo provoca?",
+       ops:["Cuenta de invitado","Cuenta compartida","Cuenta de servicio"],
+       clave:"Una <b>cuenta compartida</b> rompe el <b>no repudio</b>: varias personas detrás de una identidad, así que ninguna acción se puede atribuir a un individuo.",
+       contra:"La de <b>invitado</b> es arriesgada por sus pocas restricciones, pero las preguntas de no repudio apuntan a cuentas compartidas. La de <b>servicio</b> la usa una aplicación, no personas."}},
+
+  {d:"d1",
+   esc:"Before a company laptop can connect to the VPN, the concentrator must verify the device itself, not the user.",
+   ops:["Digital certificate","Biometrics","Username and password"], ok:0,
+   clave:"<b>Devices</b> authenticate with something installed on them: <b>digital certificates</b> (strongest), and weakly by <b>IP or MAC address</b>.",
+   contra:"<b>Biometrics</b> and <b>username/password</b> authenticate <b>people</b>. An IP address, on the other hand, identifies a device, never a person.",
+   es:{esc:"Antes de que un portátil de empresa pueda conectarse a la VPN, el concentrador debe verificar el propio dispositivo, no al usuario.",
+       ops:["Certificado digital","Biometría","Usuario y contraseña"],
+       clave:"Los <b>dispositivos</b> se autentican con algo instalado en ellos: <b>certificados digitales</b> (lo más fuerte) y, de forma débil, por <b>dirección IP o MAC</b>.",
+       contra:"La <b>biometría</b> y el <b>usuario/contraseña</b> autentican <b>personas</b>. Una dirección IP, en cambio, identifica un dispositivo, nunca a una persona."}},
+
+  // ---------- ExamCompass Test 2: Zero Trust, deception, PKI, cifrado, protocolos ----------
+  {d:"d1",
+   esc:"A company compares its current security posture against the posture required by a framework it wants to adopt, and lists what is missing.",
+   ops:["Gap analysis","Risk assessment","Tabletop exercise"], ok:0,
+   clave:"<b>Gap analysis</b> = where we are <b>vs</b> where we want to be. The output is a list of <b>gaps</b> to close.",
+   contra:"A <b>risk assessment</b> evaluates threats by likelihood × impact, not against a target posture. A <b>tabletop exercise</b> is a discussion-based rehearsal of an incident scenario.",
+   es:{esc:"Una empresa compara su postura de seguridad actual con la que exige un marco que quiere adoptar, y enumera lo que falta.",
+       ops:["Análisis de brechas (gap analysis)","Evaluación de riesgos","Ejercicio de mesa (tabletop)"],
+       clave:"<b>Gap analysis</b> = dónde estamos <b>vs</b> dónde queremos estar. El resultado es una lista de <b>brechas</b> que cerrar.",
+       contra:"Una <b>evaluación de riesgos</b> valora amenazas por probabilidad × impacto, no frente a una postura objetivo. Un <b>tabletop</b> es un ensayo de un incidente hablado alrededor de una mesa."}},
+
+  {d:"d1",
+   esc:"In a Zero Trust architecture, the part where the access decision is actually enforced and the approved traffic flows between subject and resource.",
+   ops:["Control plane","Data plane"], ok:1,
+   clave:"The <b>data plane</b> <b>enforces</b>: it contains the Policy Enforcement Point and carries the traffic.",
+   contra:"The <b>control plane</b> <b>defines and decides</b> policy (Policy Engine + Policy Administrator). Trap: ExamCompass swaps the two planes in a True/False statement.",
+   es:{esc:"En una arquitectura Zero Trust, la parte donde la decisión de acceso se aplica de verdad y circula el tráfico aprobado entre sujeto y recurso.",
+       ops:["Plano de control","Plano de datos"],
+       clave:"El <b>plano de datos</b> <b>aplica</b>: contiene el Policy Enforcement Point y transporta el tráfico.",
+       contra:"El <b>plano de control</b> <b>define y decide</b> la política (Policy Engine + Policy Administrator). Trampa: ExamCompass intercambia los dos planos en un Verdadero/Falso."}},
+
+  {d:"d1",
+   esc:"Access is granted or denied in real time based on who the user is, the health of their device, their location and network conditions.",
+   ops:["Adaptive identity","Microsegmentation","Implicit trust"], ok:0,
+   clave:"<b>Adaptive identity</b>: the control plane weighs <b>context</b> (identity, device, network, location) to decide dynamically.",
+   contra:"<b>Microsegmentation</b> splits the network into tiny zones to limit lateral movement. <b>Implicit trust</b> is exactly what Zero Trust eliminates.",
+   es:{esc:"El acceso se concede o deniega en tiempo real según quién es el usuario, el estado de su dispositivo, su ubicación y las condiciones de red.",
+       ops:["Identidad adaptativa","Microsegmentación","Confianza implícita"],
+       clave:"<b>Identidad adaptativa</b>: el plano de control pondera el <b>contexto</b> (identidad, dispositivo, red, ubicación) para decidir dinámicamente.",
+       contra:"La <b>microsegmentación</b> divide la red en zonas diminutas para limitar el movimiento lateral. La <b>confianza implícita</b> es justo lo que Zero Trust elimina."}},
+
+  {d:"d1",
+   esc:"Inside the Zero Trust Policy Decision Point, the component that evaluates the request against policy and decides grant or deny.",
+   ops:["Policy Engine (PE)","Policy Administrator (PA)","Policy Enforcement Point (PEP)"], ok:0,
+   clave:"The <b>Policy Engine</b> is the <b>judge</b>: it makes the decision. PDP = <b>PE + PA</b>.",
+   contra:"The <b>Policy Administrator</b> is the <b>messenger</b>: it communicates the decision and sets up or tears down the session. The <b>PEP</b> is the <b>door</b> in the data plane that applies it.",
+   es:{esc:"Dentro del Policy Decision Point de Zero Trust, el componente que evalúa la petición frente a la política y decide conceder o denegar.",
+       ops:["Policy Engine (PE)","Policy Administrator (PA)","Policy Enforcement Point (PEP)"],
+       clave:"El <b>Policy Engine</b> es el <b>juez</b>: toma la decisión. PDP = <b>PE + PA</b>.",
+       contra:"El <b>Policy Administrator</b> es el <b>mensajero</b>: comunica la decisión y abre o cierra la sesión. El <b>PEP</b> es la <b>puerta</b> en el plano de datos que la aplica."}},
+
+  {d:"d1",
+   esc:"After the decision is made, this Zero Trust component generates the session credentials and instructs the enforcement point to open or close the connection.",
+   ops:["Policy Administrator (PA)","Policy Engine (PE)","Policy Enforcement Point (PEP)"], ok:0,
+   clave:"The <b>Policy Administrator</b> carries out the PE's decision: session tokens, telling the PEP what to do. It lives in the <b>control plane</b>, inside the PDP.",
+   contra:"The <b>PE</b> decides but doesn't talk to the PEP. The <b>PEP</b> receives the order and opens or blocks the traffic, in the <b>data plane</b>.",
+   es:{esc:"Una vez tomada la decisión, este componente de Zero Trust genera las credenciales de sesión y ordena al punto de aplicación abrir o cerrar la conexión.",
+       ops:["Policy Administrator (PA)","Policy Engine (PE)","Policy Enforcement Point (PEP)"],
+       clave:"El <b>Policy Administrator</b> ejecuta la decisión del PE: tokens de sesión, órdenes al PEP. Vive en el <b>plano de control</b>, dentro del PDP.",
+       contra:"El <b>PE</b> decide pero no habla con el PEP. El <b>PEP</b> recibe la orden y abre o bloquea el tráfico, en el <b>plano de datos</b>."}},
+
+  {d:"d1",
+   esc:"The gateway that sits between the user and the resource and actually allows, monitors or terminates the connection.",
+   ops:["Policy Enforcement Point (PEP)","Policy Decision Point (PDP)"], ok:0,
+   clave:"The <b>PEP</b> is the <b>data plane</b> gatekeeper: it enforces what the PDP decided.",
+   contra:"The <b>PDP</b> (PE + PA) lives in the <b>control plane</b> and decides; it never touches the user's traffic.",
+   es:{esc:"La pasarela situada entre el usuario y el recurso que permite, vigila o corta la conexión de verdad.",
+       ops:["Policy Enforcement Point (PEP)","Policy Decision Point (PDP)"],
+       clave:"El <b>PEP</b> es el portero del <b>plano de datos</b>: aplica lo que decidió el PDP.",
+       contra:"El <b>PDP</b> (PE + PA) vive en el <b>plano de control</b> y decide; nunca toca el tráfico del usuario."}},
+
+  {d:"d1",
+   esc:"A two-door entrance: a person stays locked between the doors until they authenticate, and the inner door won't open while the outer one is open.",
+   ops:["Access control vestibule (mantrap)","Bollards","Fencing"], ok:0,
+   clave:"<b>Access control vestibule</b>: two interlocked doors that stop <b>tailgating</b>, one person verified at a time.",
+   contra:"<b>Bollards</b> are posts that stop <b>vehicles</b>. <b>Fencing</b> marks and protects a perimeter but doesn't verify anyone.",
+   es:{esc:"Una entrada de dos puertas: la persona queda encerrada entre ambas hasta que se autentica, y la interior no se abre mientras la exterior esté abierta.",
+       ops:["Esclusa de acceso (mantrap)","Bolardos","Vallado"],
+       clave:"<b>Esclusa de acceso</b>: dos puertas enclavadas que frenan el <b>tailgating</b> (colarse detrás de alguien), verificando a una persona cada vez.",
+       contra:"Los <b>bolardos</b> son postes que frenan <b>vehículos</b>. El <b>vallado</b> delimita y protege un perímetro, pero no verifica a nadie."}},
+
+  {d:"d1",
+   esc:"A single decoy server that imitates a real production system, with deliberately visible vulnerabilities, closely watched by the security team.",
+   ops:["Honeypot","Honeynet","Honeyfile","Honeytoken"], ok:0,
+   clave:"<b>Honeypot</b> = one decoy <b>system</b>. It attracts and studies attackers; it is not anti-malware and is never used to attack back.",
+   contra:"A <b>honeynet</b> is a whole network of decoys. A <b>honeyfile</b> is a decoy file. A <b>honeytoken</b> is a decoy piece of data. A honeypot does not have to be part of a honeynet.",
+   es:{esc:"Un único servidor señuelo que imita un sistema real de producción, con vulnerabilidades visibles a propósito, vigilado de cerca por el equipo de seguridad.",
+       ops:["Honeypot","Honeynet","Honeyfile","Honeytoken"],
+       clave:"<b>Honeypot</b> = un <b>sistema</b> señuelo. Atrae y estudia atacantes; no es antimalware y nunca se usa para contraatacar.",
+       contra:"Una <b>honeynet</b> es una red entera de señuelos. Un <b>honeyfile</b> es un archivo señuelo. Un <b>honeytoken</b> es un dato señuelo. Un honeypot no tiene por qué formar parte de una honeynet."}},
+
+  {d:"d1",
+   esc:"Fake web servers, fake databases and fake file shares are connected together to look like a real corporate environment.",
+   ops:["Honeynet","Honeypot","Botnet"], ok:0,
+   clave:"<b>Honeynet</b> = a <b>network of honeypots</b>: any mix of fake servers, databases, websites or shares.",
+   contra:"A <b>honeypot</b> is just one decoy system. A <b>botnet</b> is a network of <b>infected</b> hosts controlled by an attacker, the opposite side.",
+   es:{esc:"Servidores web falsos, bases de datos falsas y recursos compartidos falsos se conectan entre sí para parecer un entorno corporativo real.",
+       ops:["Honeynet","Honeypot","Botnet"],
+       clave:"<b>Honeynet</b> = una <b>red de honeypots</b>: cualquier mezcla de servidores, bases de datos, webs o recursos compartidos falsos.",
+       contra:"Un <b>honeypot</b> es un único sistema señuelo. Una <b>botnet</b> es una red de equipos <b>infectados</b> controlados por un atacante, el bando contrario."}},
+
+  {d:"d1",
+   esc:"A spreadsheet named 'salaries_2026.xlsx' full of invented data is left on a file share. Opening it fires an alert.",
+   ops:["Honeyfile","Honeytoken","Honeypot"], ok:0,
+   clave:"<b>Honeyfile</b> = a decoy <b>file</b> (document, email, image...) with <b>fake</b> content, never real user data. It attracts, alerts on access and helps monitor activity.",
+   contra:"A <b>honeytoken</b> is a traceable piece of data (a fake credential or ID), not a whole file. A <b>honeypot</b> is a whole system.",
+   es:{esc:"Se deja en un recurso compartido una hoja de cálculo llamada 'salarios_2026.xlsx' llena de datos inventados. Abrirla dispara una alerta.",
+       ops:["Honeyfile","Honeytoken","Honeypot"],
+       clave:"<b>Honeyfile</b> = un <b>archivo</b> señuelo (documento, correo, imagen...) con contenido <b>falso</b>, nunca datos reales. Atrae, alerta al abrirse y ayuda a vigilar la actividad.",
+       contra:"Un <b>honeytoken</b> es un dato rastreable (una credencial o identificador falso), no un archivo entero. Un <b>honeypot</b> es un sistema completo."}},
+
+  {d:"d1",
+   esc:"A fake cloud API key is planted in a code repository. If anyone ever uses it, the provider reports where the request came from.",
+   ops:["Honeytoken","Honeyfile"], ok:0,
+   clave:"<b>Honeytoken</b> = a <b>unique identifier</b> designed to <b>track</b> whoever uses it: fake credentials, emails, API keys, DB records.",
+   contra:"A <b>honeyfile</b> is the whole decoy document. Trap: a honeytoken is not 'the ID assigned to a honeyfile'; it is bait in its own right.",
+   es:{esc:"Se planta una clave de API de nube falsa en un repositorio de código. Si alguien la usa alguna vez, el proveedor informa de dónde vino la petición.",
+       ops:["Honeytoken","Honeyfile"],
+       clave:"<b>Honeytoken</b> = un <b>identificador único</b> pensado para <b>rastrear</b> a quien lo use: credenciales, correos, claves de API o registros falsos.",
+       contra:"Un <b>honeyfile</b> es el documento señuelo entero. Trampa: un honeytoken no es 'el ID asignado a un honeyfile'; es un cebo por sí mismo."}},
+
+  {d:"d1",
+   esc:"You are planting credentials to use as a honeytoken. Which option is valid?",
+   ops:["Username and password of a non-existent account","Credentials of an active real user account"], ok:0,
+   clave:"A honeytoken must be <b>fake</b>: nobody legitimate uses it, so any use is an alert.",
+   contra:"<b>Active real credentials</b> or <b>live URLs</b> must never be honeytokens: an attacker could really use them, and legitimate use would cause false alarms.",
+   es:{esc:"Vas a plantar credenciales como honeytoken. ¿Qué opción es válida?",
+       ops:["Usuario y contraseña de una cuenta que no existe","Credenciales de una cuenta real activa"],
+       clave:"Un honeytoken debe ser <b>falso</b>: nadie legítimo lo usa, así que cualquier uso es una alerta.",
+       contra:"Las <b>credenciales reales activas</b> o las <b>URLs de recursos vivos</b> nunca deben ser honeytokens: el atacante podría usarlas de verdad y el uso legítimo daría falsas alarmas."}},
+
+  {d:"d5",
+   esc:"Before writing its continuity plan, a company measures how a disruption would affect each critical business function: lost revenue, downtime tolerance, dependencies.",
+   ops:["BIA","BCP","BPA","SLE"], ok:0,
+   clave:"<b>BIA</b> (Business Impact Analysis) <b>measures the impact</b>. It comes first and feeds the plan.",
+   contra:"<b>BCP</b> is the resulting <b>plan</b> to keep operating. <b>BPA</b> is a business partnership agreement. <b>SLE</b> is the money lost in a single incident (AV × EF).",
+   es:{esc:"Antes de redactar su plan de continuidad, una empresa mide cómo afectaría una interrupción a cada función crítica: ingresos perdidos, tolerancia a la caída, dependencias.",
+       ops:["BIA","BCP","BPA","SLE"],
+       clave:"El <b>BIA</b> (análisis de impacto en el negocio) <b>mide el impacto</b>. Va primero y alimenta el plan.",
+       contra:"El <b>BCP</b> es el <b>plan</b> resultante para seguir operando. El <b>BPA</b> es un acuerdo de asociación empresarial. El <b>SLE</b> es el dinero perdido en un solo incidente (AV × EF)."}},
+
+  {d:"d1",
+   esc:"The complete hierarchical system of roles, policies and technology used to create, manage, store, distribute and revoke digital certificates.",
+   ops:["PKI","CA","RA (Registration Authority)","PKCS"], ok:0,
+   clave:"<b>PKI</b> (Public Key Infrastructure) is the <b>whole system</b>. The other options are pieces of it or standards for it.",
+   contra:"The <b>CA</b> signs and issues certificates. The <b>RA</b> verifies identity before the CA issues. <b>PKCS</b> is a family of standards describing formats.",
+   es:{esc:"El sistema jerárquico completo de roles, políticas y tecnología para crear, gestionar, almacenar, distribuir y revocar certificados digitales.",
+       ops:["PKI","CA","RA (Registration Authority)","PKCS"],
+       clave:"La <b>PKI</b> (infraestructura de clave pública) es el <b>sistema entero</b>. Las otras opciones son piezas suyas o estándares.",
+       contra:"La <b>CA</b> firma y emite certificados. La <b>RA</b> verifica la identidad antes de que la CA emita. <b>PKCS</b> es una familia de estándares de formatos."}},
+
+  {d:"d1",
+   esc:"An employee loses access to their encryption key. A trusted party authorized by the company retrieves the key so the data can be decrypted.",
+   ops:["Recovery Agent (RA)","Registration Authority (RA)"], ok:0,
+   clave:"<b>Recovery Agent</b>: the party authorized to <b>recover keys or data</b> on behalf of the owner.",
+   contra:"<b>Registration Authority</b> belongs to PKI: it verifies identity before a certificate is issued. Same acronym, the context decides.",
+   es:{esc:"Un empleado pierde el acceso a su clave de cifrado. Una parte de confianza autorizada por la empresa recupera la clave para poder descifrar los datos.",
+       ops:["Recovery Agent (RA)","Registration Authority (RA)"],
+       clave:"<b>Recovery Agent</b>: quien está autorizado a <b>recuperar claves o datos</b> en nombre del propietario.",
+       contra:"La <b>Registration Authority</b> pertenece a la PKI: verifica la identidad antes de emitir un certificado. Misma sigla, decide el contexto."}},
+
+  {d:"d1",
+   esc:"Copies of encryption keys are stored with a trusted third party so encrypted data can still be recovered. Is a Recovery Agent mandatory for this?",
+   ops:["No: key escrow can exist without a Recovery Agent","Yes: key escrow always requires a Recovery Agent"], ok:0,
+   clave:"<b>Key escrow</b> is the <b>storage arrangement</b> (keys kept by a third party). A Recovery Agent is one optional way to operate recovery.",
+   contra:"They are related but independent. Beware of absolute words like 'the only way' in True/False questions: they are usually false.",
+   es:{esc:"Se guardan copias de las claves de cifrado con un tercero de confianza para poder recuperar los datos cifrados. ¿Es obligatorio un Recovery Agent?",
+       ops:["No: el key escrow puede existir sin Recovery Agent","Sí: el key escrow siempre requiere un Recovery Agent"],
+       clave:"El <b>key escrow</b> (custodia de claves) es el <b>acuerdo de almacenamiento</b> con un tercero. El Recovery Agent es una forma opcional de gestionar la recuperación.",
+       contra:"Están relacionados pero son independientes. Ojo con palabras absolutas como 'la única forma' en los Verdadero/Falso: suelen ser falsas."}},
+
+  {d:"d1",
+   esc:"What is a public key typically used for?",
+   ops:["Encrypting data for its owner","Decrypting data sent to its owner"], ok:0,
+   clave:"Anyone can <b>encrypt</b> with your <b>public</b> key; only your <b>private</b> key <b>decrypts</b>. One key encrypts, the other decrypts.",
+   contra:"Decrypting is the private key's job. With signatures it flips: the private key <b>signs</b>, the public key <b>verifies</b>.",
+   es:{esc:"¿Para qué se usa típicamente una clave pública?",
+       ops:["Cifrar datos destinados a su propietario","Descifrar datos enviados a su propietario"],
+       clave:"Cualquiera puede <b>cifrar</b> con tu clave <b>pública</b>; solo tu clave <b>privada</b> <b>descifra</b>. Una cifra, la otra descifra.",
+       contra:"Descifrar es trabajo de la privada. En firmas se invierte: la privada <b>firma</b> y la pública <b>verifica</b>."}},
+
+  {d:"d1",
+   esc:"A hard drive whose own built-in controller encrypts everything written to it, with no software needed on the operating system.",
+   ops:["SED","FDE","EFS","TPM"], ok:0,
+   clave:"<b>SED</b> (Self-Encrypting Drive): encryption lives <b>in the drive's hardware</b>.",
+   contra:"<b>FDE</b> is <b>software</b> encrypting the whole disk (BitLocker, FileVault). <b>EFS</b> encrypts individual files in Windows. A <b>TPM</b> is a motherboard chip that stores keys; it isn't a drive.",
+   es:{esc:"Un disco duro cuyo propio controlador integrado cifra todo lo que se escribe en él, sin necesidad de software en el sistema operativo.",
+       ops:["SED","FDE","EFS","TPM"],
+       clave:"<b>SED</b> (disco autocifrado): el cifrado vive <b>en el hardware del propio disco</b>.",
+       contra:"<b>FDE</b> es <b>software</b> que cifra el disco entero (BitLocker, FileVault). <b>EFS</b> cifra archivos sueltos en Windows. El <b>TPM</b> es un chip de la placa base que guarda claves; no es un disco."}},
+
+  {d:"d1",
+   esc:"Software such as BitLocker encrypts an entire storage device so a stolen laptop's data can't be read.",
+   ops:["FDE","SED","EFS"], ok:0,
+   clave:"<b>FDE</b> (Full Disk Encryption): <b>software</b> encrypting the <b>whole device</b>.",
+   contra:"<b>SED</b> does the same job but in the drive's <b>hardware</b>. <b>EFS</b> only covers <b>individual files</b>.",
+   es:{esc:"Un software como BitLocker cifra un dispositivo de almacenamiento entero para que los datos de un portátil robado no se puedan leer.",
+       ops:["FDE","SED","EFS"],
+       clave:"<b>FDE</b> (cifrado de disco completo): <b>software</b> que cifra el <b>dispositivo entero</b>.",
+       contra:"El <b>SED</b> hace lo mismo pero en el <b>hardware</b> del disco. <b>EFS</b> solo cubre <b>archivos sueltos</b>."}},
+
+  {d:"d1",
+   esc:"A Windows feature lets a user right-click a single folder and encrypt only its files, tied to their account.",
+   ops:["EFS","BitLocker","SED"], ok:0,
+   clave:"<b>EFS</b> (Encrypting File System): Windows <b>file-level</b> encryption.",
+   contra:"<b>BitLocker</b> is Windows <b>full-disk</b> encryption (FDE). <b>SED</b> is a self-encrypting drive (hardware).",
+   es:{esc:"Una función de Windows permite a un usuario hacer clic derecho en una carpeta y cifrar solo sus archivos, ligados a su cuenta.",
+       ops:["EFS","BitLocker","SED"],
+       clave:"<b>EFS</b> (Encrypting File System): cifrado de Windows a <b>nivel de archivo</b>.",
+       contra:"<b>BitLocker</b> es el cifrado de <b>disco completo</b> de Windows (FDE). <b>SED</b> es un disco autocifrado (hardware)."}},
+
+  {d:"d1",
+   esc:"A chip soldered on one laptop's motherboard securely stores the keys BitLocker uses for that machine.",
+   ops:["TPM","HSM"], ok:0,
+   clave:"<b>TPM</b> (Trusted Platform Module): a chip <b>in one device</b> that protects that device's keys.",
+   contra:"An <b>HSM</b> (Hardware Security Module) is a dedicated, high-capacity appliance or card that manages keys <b>for many systems</b> in a data center.",
+   es:{esc:"Un chip soldado en la placa base de un portátil guarda de forma segura las claves que usa BitLocker en esa máquina.",
+       ops:["TPM","HSM"],
+       clave:"<b>TPM</b> (Trusted Platform Module): un chip <b>dentro de un dispositivo</b> que protege las claves de ese dispositivo.",
+       contra:"Un <b>HSM</b> (Hardware Security Module) es un equipo o tarjeta dedicada de alta capacidad que gestiona claves <b>para muchos sistemas</b> en un centro de datos."}},
+
+  {d:"d1",
+   esc:"An application used to encrypt and digitally sign files and emails with public-key cryptography, following the OpenPGP standard.",
+   ops:["GPG / PGP","SSH","IPsec","VPN"], ok:0,
+   clave:"<b>PGP</b> and its free implementation <b>GPG</b> are <b>tools</b> built specifically to encrypt and sign data and email.",
+   contra:"<b>SSH</b> is a protocol for secure remote shell access. <b>IPsec</b> encrypts IP packets at the network layer. A <b>VPN</b> is an encrypted tunnel, not a tool for encrypting files.",
+   es:{esc:"Una aplicación para cifrar y firmar digitalmente archivos y correos con criptografía de clave pública, siguiendo el estándar OpenPGP.",
+       ops:["GPG / PGP","SSH","IPsec","VPN"],
+       clave:"<b>PGP</b> y su implementación libre <b>GPG</b> son <b>herramientas</b> hechas específicamente para cifrar y firmar datos y correo.",
+       contra:"<b>SSH</b> es un protocolo de acceso remoto seguro a una terminal. <b>IPsec</b> cifra paquetes IP en la capa de red. Una <b>VPN</b> es un túnel cifrado, no una herramienta para cifrar archivos."}},
+
+  {d:"d4",
+   esc:"Web browsing protected with TLS, shown by the padlock in the address bar (port 443).",
+   ops:["HTTPS","FTPS","SFTP"], ok:0,
+   clave:"<b>HTTPS</b> = HTTP over <b>TLS</b>, for <b>web</b> traffic, port 443.",
+   contra:"<b>FTPS</b> = FTP over TLS (file transfer). <b>SFTP</b> = file transfer over <b>SSH</b>, not TLS. Trap: both FTPS and SFTP move files, only FTPS uses TLS.",
+   es:{esc:"Navegación web protegida con TLS, la del candado en la barra de direcciones (puerto 443).",
+       ops:["HTTPS","FTPS","SFTP"],
+       clave:"<b>HTTPS</b> = HTTP sobre <b>TLS</b>, para tráfico <b>web</b>, puerto 443.",
+       contra:"<b>FTPS</b> = FTP sobre TLS (transferencia de archivos). <b>SFTP</b> = transferencia de archivos sobre <b>SSH</b>, no TLS. Trampa: FTPS y SFTP mueven archivos, pero solo FTPS usa TLS."}},
+
+  {d:"d4",
+   esc:"A mail server sends SMTP wrapped in TLS from the very first byte, on its own dedicated port (465).",
+   ops:["SMTPS","STARTTLS","S/MIME"], ok:0,
+   clave:"<b>SMTPS</b> = SMTP inside TLS from the start (<b>implicit</b> TLS), on a separate port.",
+   contra:"<b>STARTTLS</b> starts as plain SMTP and then <b>upgrades</b> the same connection to TLS (<b>explicit</b>, usually port 587). <b>S/MIME</b> encrypts and signs the <b>message itself</b>, end to end.",
+   es:{esc:"Un servidor de correo envía SMTP envuelto en TLS desde el primer byte, por su propio puerto dedicado (465).",
+       ops:["SMTPS","STARTTLS","S/MIME"],
+       clave:"<b>SMTPS</b> = SMTP dentro de TLS desde el principio (TLS <b>implícito</b>), en un puerto aparte.",
+       contra:"<b>STARTTLS</b> empieza como SMTP normal y luego <b>mejora</b> la misma conexión a TLS (<b>explícito</b>, normalmente puerto 587). <b>S/MIME</b> cifra y firma <b>el propio mensaje</b>, de extremo a extremo."}},
+
+  {d:"d4",
+   esc:"The sending domain signs outgoing emails so receiving servers can verify they weren't altered and really came from that domain.",
+   ops:["DKIM","S/MIME"], ok:0,
+   clave:"<b>DKIM</b> = signature at the <b>domain/server level</b>, checked by mail servers. It doesn't encrypt anything.",
+   contra:"<b>S/MIME</b> uses the <b>user's certificate</b> to sign and/or <b>encrypt</b> the message end to end. Neither is a transport-encryption method like SMTPS.",
+   es:{esc:"El dominio emisor firma los correos salientes para que los servidores receptores verifiquen que no se alteraron y que vienen de verdad de ese dominio.",
+       ops:["DKIM","S/MIME"],
+       clave:"<b>DKIM</b> = firma a nivel de <b>dominio/servidor</b>, comprobada por los servidores de correo. No cifra nada.",
+       contra:"<b>S/MIME</b> usa el <b>certificado del usuario</b> para firmar y/o <b>cifrar</b> el mensaje de extremo a extremo. Ninguno es cifrado del transporte como SMTPS."}},
+
+  {d:"d4",
+   esc:"An obsolete protocol that secured individual HTTP messages instead of the whole connection, and lost out to HTTPS.",
+   ops:["S-HTTP","HTTPS","SRTP"], ok:0,
+   clave:"<b>S-HTTP</b> (Secure HTTP) is <b>obsolete</b>: it protected each message separately.",
+   contra:"<b>HTTPS</b> encrypts the whole connection with TLS and is today's standard. <b>SRTP</b> secures real-time <b>voice and video</b>, not web pages.",
+   es:{esc:"Un protocolo obsoleto que protegía mensajes HTTP individuales en vez de la conexión entera, y perdió frente a HTTPS.",
+       ops:["S-HTTP","HTTPS","SRTP"],
+       clave:"<b>S-HTTP</b> (Secure HTTP) está <b>obsoleto</b>: protegía cada mensaje por separado.",
+       contra:"<b>HTTPS</b> cifra la conexión entera con TLS y es el estándar actual. <b>SRTP</b> protege <b>voz y vídeo</b> en tiempo real, no páginas web."}},
+
+  // ---------- Fallos de vocabulario acumulados · Dominio 2: ataques ----------
+  {d:"d2",
+   esc:"A logged-in user opens a malicious page. Without them noticing, their own browser sends a funds-transfer request to the bank using the session that is already open. No attacker script runs on the bank's site.",
+   ops:["Cross-Site Request Forgery (CSRF)","Cross-Site Scripting (XSS)"], ok:0,
+   clave:"<b>CSRF</b> runs nothing new: it abuses the fact that <b>you are already authenticated</b>, so your own session sends a request you never intended.",
+   contra:"<b>XSS</b> <b>executes the attacker's script</b> in your browser. Rule: injected JavaScript = XSS; an unwanted request riding an existing session = CSRF.",
+   es:{esc:"Un usuario con sesión iniciada abre una página maliciosa. Sin que lo note, su propio navegador envía al banco una petición de transferencia usando la sesión que ya está abierta. No se ejecuta ningún script del atacante en la web del banco.",
+       ops:["Cross-Site Request Forgery (CSRF)","Cross-Site Scripting (XSS)"],
+       clave:"<b>CSRF</b> no ejecuta nada nuevo: aprovecha que <b>ya estás autenticado</b>, así que tu propia sesión envía una petición que no querías.",
+       contra:"<b>XSS</b> <b>ejecuta el script del atacante</b> en tu navegador. Regla: JavaScript inyectado = XSS; petición no deseada montada sobre una sesión existente = CSRF."}},
+
+  {d:"d2",
+   esc:"An attacker captures a valid authentication exchange on the network and later sends it again, unchanged, to gain access.",
+   ops:["Replay attack","Brute-force attack","On-path attack"], ok:0,
+   clave:"<b>Replay</b>: nothing is guessed or calculated — a legitimate transmission is <b>captured and resent as is</b>. Mitigated with nonces, timestamps and session tokens.",
+   contra:"<b>Brute force</b> tries combinations until one works. An <b>on-path</b> attacker sits in the middle of a live conversation and can read or alter it in real time; a replay happens afterwards.",
+   es:{esc:"Un atacante captura en la red un intercambio de autenticación válido y más tarde lo vuelve a enviar, sin modificarlo, para conseguir acceso.",
+       ops:["Ataque de repetición (replay)","Ataque de fuerza bruta","Ataque on-path"],
+       clave:"<b>Replay</b>: no se adivina ni se calcula nada — se <b>captura una transmisión legítima y se reenvía tal cual</b>. Se mitiga con nonces (números de un solo uso), marcas de tiempo y tokens de sesión.",
+       contra:"La <b>fuerza bruta</b> prueba combinaciones hasta acertar. Un atacante <b>on-path</b> se coloca en medio de una conversación en vivo y puede leerla o alterarla en tiempo real; el replay ocurre después."}},
+
+  {d:"d2",
+   esc:"A URL parameter that expects a file name receives '../../../../etc/passwd', and the web server returns a system file from outside the web folder.",
+   ops:["Directory traversal","Command injection","SQL injection"], ok:0,
+   clave:"<b>Directory traversal</b> (dot-dot-slash): <b>../</b> sequences climb out of the intended folder to <b>read files</b> elsewhere on the system.",
+   contra:"<b>Command injection</b> gets the server to <b>execute</b> OS commands; here nothing is executed, a file is just read. <b>SQL injection</b> targets a database query.",
+   es:{esc:"Un parámetro de la URL que espera un nombre de archivo recibe '../../../../etc/passwd', y el servidor web devuelve un archivo del sistema que está fuera de la carpeta web.",
+       ops:["Directory traversal","Inyección de comandos","Inyección SQL"],
+       clave:"<b>Directory traversal</b> (punto-punto-barra): las secuencias <b>../</b> escalan fuera de la carpeta prevista para <b>leer archivos</b> de otra parte del sistema.",
+       contra:"La <b>inyección de comandos</b> consigue que el servidor <b>ejecute</b> comandos del sistema; aquí no se ejecuta nada, solo se lee un archivo. La <b>inyección SQL</b> ataca una consulta a base de datos."}},
+
+  {d:"d2",
+   esc:"An attacker tries the single password 'Winter2026!' against thousands of different accounts, one attempt per account, to stay under the lockout threshold.",
+   ops:["Password spraying","Credential stuffing","Brute force"], ok:0,
+   clave:"<b>Spraying</b>: <b>one</b> common password against <b>many</b> accounts. It dodges account lockout because each account sees very few attempts.",
+   contra:"<b>Credential stuffing</b> uses username/password pairs <b>already stolen</b> in another breach. <b>Brute force</b> hammers <b>one</b> account with many passwords, which triggers lockout.",
+   es:{esc:"Un atacante prueba la única contraseña 'Winter2026!' contra miles de cuentas distintas, un intento por cuenta, para no llegar al umbral de bloqueo.",
+       ops:["Password spraying","Credential stuffing","Fuerza bruta"],
+       clave:"<b>Spraying</b>: <b>una</b> contraseña común contra <b>muchas</b> cuentas. Esquiva el bloqueo de cuenta porque cada cuenta recibe muy pocos intentos.",
+       contra:"El <b>credential stuffing</b> usa pares usuario/contraseña <b>ya robados</b> en otra brecha. La <b>fuerza bruta</b> machaca <b>una</b> cuenta con muchas contraseñas, lo que dispara el bloqueo."}},
+
+  {d:"d2",
+   esc:"Username and password pairs leaked from a breached forum are tried automatically against a bank's login page, hoping people reused them.",
+   ops:["Password spraying","Credential stuffing","Dictionary attack"], ok:1,
+   clave:"<b>Credential stuffing</b>: credentials <b>already stolen elsewhere</b>, betting on <b>password reuse</b>.",
+   contra:"<b>Spraying</b> guesses one common password across many accounts; it has no stolen pairs. A <b>dictionary attack</b> tries a list of likely words against a password or hash.",
+   es:{esc:"Pares de usuario y contraseña filtrados de un foro que sufrió una brecha se prueban automáticamente en la página de acceso de un banco, confiando en que la gente los haya reutilizado.",
+       ops:["Password spraying","Credential stuffing","Ataque de diccionario"],
+       clave:"<b>Credential stuffing</b>: credenciales <b>ya robadas en otro sitio</b>, apostando a la <b>reutilización de contraseñas</b>.",
+       contra:"El <b>spraying</b> prueba una contraseña común en muchas cuentas; no tiene pares robados. Un <b>ataque de diccionario</b> prueba una lista de palabras probables contra una contraseña o un hash."}},
+
+  {d:"d2",
+   esc:"An attacker searches for two different inputs that produce the same hash value.",
+   ops:["Birthday attack","Dictionary attack","Brute-force attack"], ok:0,
+   clave:"<b>Birthday attack</b>: it looks for a <b>hash collision</b> — two different inputs, same hash. It is not trying to guess a password.",
+   contra:"A <b>dictionary attack</b> tries a list of likely words. <b>Brute force</b> tries every possible combination. Both aim to recover <b>one specific</b> password.",
+   es:{esc:"Un atacante busca dos entradas distintas que produzcan el mismo valor de hash.",
+       ops:["Ataque de cumpleaños (birthday)","Ataque de diccionario","Ataque de fuerza bruta"],
+       clave:"<b>Birthday attack</b>: busca una <b>colisión de hash</b> — dos entradas distintas, mismo hash. No intenta adivinar una contraseña.",
+       contra:"Un <b>ataque de diccionario</b> prueba una lista de palabras probables. La <b>fuerza bruta</b> prueba todas las combinaciones posibles. Ambos buscan recuperar <b>una contraseña concreta</b>."}},
+
+  {d:"d2",
+   esc:"An attacker with a stolen hash file uses raw computing power to try every possible combination of characters until one matches.",
+   ops:["Brute-force attack","Dictionary attack","Replay attack"], ok:0,
+   clave:"<b>Brute force</b>: <b>every possible combination</b>, no shortcuts. Slow, but it always finishes eventually.",
+   contra:"A <b>dictionary attack</b> only tries a <b>list of specific words</b>, so it is faster but can miss. A <b>replay</b> doesn't crack anything: it resends captured data.",
+   es:{esc:"Un atacante con un archivo de hashes robado usa potencia de cómputo pura para probar todas las combinaciones posibles de caracteres hasta que una coincide.",
+       ops:["Ataque de fuerza bruta","Ataque de diccionario","Ataque de repetición (replay)"],
+       clave:"<b>Fuerza bruta</b>: <b>todas las combinaciones posibles</b>, sin atajos. Lenta, pero siempre acaba terminando.",
+       contra:"Un <b>ataque de diccionario</b> solo prueba una <b>lista de palabras concretas</b>, así que es más rápido pero puede fallar. Un <b>replay</b> no descifra nada: reenvía datos capturados."}},
+
+  {d:"d2",
+   esc:"After the initial compromise, the attacker installs a way to get back into the system later that bypasses normal authentication.",
+   ops:["Backdoor","Rootkit"], ok:0,
+   clave:"A <b>backdoor</b> is only the <b>way back in</b>. It doesn't hide anything by itself.",
+   contra:"A <b>rootkit</b> is about <b>hiding</b>: it conceals the intrusion from the OS and antivirus while keeping privileged access.",
+   es:{esc:"Tras el compromiso inicial, el atacante instala una forma de volver a entrar en el sistema más adelante que se salta la autenticación normal.",
+       ops:["Puerta trasera (backdoor)","Rootkit"],
+       clave:"Una <b>puerta trasera</b> es solo la <b>vía de reentrada</b>. Por sí misma no oculta nada.",
+       contra:"Un <b>rootkit</b> trata de <b>ocultar</b>: esconde la intrusión al sistema operativo y al antivirus mientras mantiene acceso privilegiado."}},
+
+  // ---------- Fallos de vocabulario acumulados · Dominio 1: cripto ----------
+  {d:"d1",
+   esc:"Two users choose exactly the same password, yet the hashes stored for them are different. What made that possible?",
+   ops:["Salt","Initialization vector (IV)","Seed","Shim"], ok:0,
+   clave:"A <b>salt</b> is a random value added to each password <b>before hashing</b>. Same password, different salt, different hash — and rainbow tables stop working.",
+   contra:"An <b>IV</b> randomizes <b>encryption</b> (block ciphers), not password hashes. A <b>seed</b> initializes a pseudo-random number generator. A <b>shim</b> is a software compatibility layer, nothing to do with cryptography.",
+   es:{esc:"Dos usuarios eligen exactamente la misma contraseña y, aun así, los hashes guardados para cada uno son distintos. ¿Qué lo ha hecho posible?",
+       ops:["Salt","Vector de inicialización (IV)","Seed (semilla)","Shim"],
+       clave:"Un <b>salt</b> es un valor aleatorio que se añade a cada contraseña <b>antes del hash</b>. Misma contraseña, distinto salt, distinto hash — y las tablas rainbow dejan de servir.",
+       contra:"Un <b>IV</b> aleatoriza el <b>cifrado</b> (cifrados por bloques), no los hashes de contraseñas. Una <b>seed</b> inicializa un generador de números pseudoaleatorios. Un <b>shim</b> es una capa de compatibilidad de software, nada que ver con criptografía."}},
+
+  // ---------- Fallos de vocabulario acumulados · Dominio 4: contraseñas y control de acceso (4.6) ----------
+  {d:"d4",
+   esc:"Users change their password five times in a row within a few minutes to cycle through the password history and get their old favourite back. Which setting stops this?",
+   ops:["Minimum password age","Maximum password age","Password complexity"], ok:0,
+   clave:"<b>Minimum</b> age = the time that must pass before you <b>are allowed to</b> change it again. It protects the password history.",
+   contra:"<b>Maximum</b> age = the time after which you <b>are forced to</b> change it (expiration). Rule: minimum… may / maximum… must. <b>Complexity</b> is about character types.",
+   es:{esc:"Los usuarios cambian la contraseña cinco veces seguidas en unos minutos para agotar el historial y volver a su contraseña favorita. ¿Qué ajuste lo impide?",
+       ops:["Edad mínima de contraseña","Edad máxima de contraseña","Complejidad de contraseña"],
+       clave:"Edad <b>mínima</b> = tiempo que debe pasar antes de <b>poder</b> cambiarla otra vez. Protege el historial de contraseñas.",
+       contra:"Edad <b>máxima</b> = tiempo tras el cual <b>tienes que</b> cambiarla (caducidad). Regla: mínimo… poder / máximo… tener que. La <b>complejidad</b> va de tipos de caracteres."}},
+
+  {d:"d4",
+   esc:"A policy forces every user to choose a new password once 90 days have passed.",
+   ops:["Minimum password age","Maximum password age","Password history"], ok:1,
+   clave:"<b>Maximum</b> age = <b>expiration</b>: after that time you <b>must</b> change it.",
+   contra:"<b>Minimum</b> age blocks changing it again too soon. <b>Password history</b> remembers previous passwords so they can't be reused.",
+   es:{esc:"Una política obliga a cada usuario a elegir una contraseña nueva cuando han pasado 90 días.",
+       ops:["Edad mínima de contraseña","Edad máxima de contraseña","Historial de contraseñas"],
+       clave:"Edad <b>máxima</b> = <b>caducidad</b>: pasado ese tiempo <b>tienes que</b> cambiarla.",
+       contra:"La edad <b>mínima</b> impide volver a cambiarla demasiado pronto. El <b>historial</b> recuerda contraseñas anteriores para que no se reutilicen."}},
+
+  {d:"d4",
+   esc:"Which pair of properties makes a password itself harder to crack?",
+   ops:["Length and complexity","History and maximum age"], ok:0,
+   clave:"<b>Length</b> and <b>complexity</b> are properties <b>of the password</b>: more characters and more character types mean more combinations to try.",
+   contra:"<b>History</b> and <b>age</b> policies manage passwords <b>over time</b> (reuse, expiration). They don't make any single password stronger.",
+   es:{esc:"¿Qué pareja de propiedades hace que una contraseña en sí sea más difícil de romper?",
+       ops:["Longitud y complejidad","Historial y edad máxima"],
+       clave:"La <b>longitud</b> y la <b>complejidad</b> son propiedades <b>de la contraseña</b>: más caracteres y más tipos de carácter significan más combinaciones que probar.",
+       contra:"Las políticas de <b>historial</b> y <b>edad</b> gestionan las contraseñas <b>en el tiempo</b> (reutilización, caducidad). No hacen más fuerte ninguna contraseña concreta."}},
+
+  // Los cinco modelos aparecen siempre juntos, como los tipos de acuerdo.
+  {d:"d4",
+   esc:"Every file carries a label such as Secret or Top Secret, and a user gets in only if their clearance level matches. Neither users nor file owners can change this.",
+   ops:["MAC (Mandatory)","DAC (Discretionary)","RBAC (Role-based)","Rule-based","ABAC (Attribute-based)"], ok:0,
+   clave:"<b>MAC</b>: the <b>system</b> decides using fixed <b>labels</b> and clearance levels set by an administrator. Nobody else can override them.",
+   contra:"In <b>DAC</b> the owner of the resource decides. <b>RBAC</b> goes by job role. <b>Rule-based</b> applies rules set on the object. <b>ABAC</b> evaluates several attributes at once.",
+   es:{esc:"Cada archivo lleva una etiqueta como Secreto o Alto Secreto, y un usuario solo entra si su nivel de habilitación coincide. Ni los usuarios ni los propietarios de los archivos pueden cambiarlo.",
+       ops:["MAC (obligatorio)","DAC (discrecional)","RBAC (por roles)","Basado en reglas","ABAC (por atributos)"],
+       clave:"<b>MAC</b>: decide el <b>sistema</b> mediante <b>etiquetas</b> fijas y niveles de habilitación que pone un administrador. Nadie más puede saltárselas.",
+       contra:"En <b>DAC</b> decide el propietario del recurso. <b>RBAC</b> va por puesto de trabajo. El <b>basado en reglas</b> aplica reglas puestas sobre el objeto. <b>ABAC</b> evalúa varios atributos a la vez."}},
+
+  {d:"d4",
+   esc:"The person who created a spreadsheet decides which colleagues may read it and which may edit it.",
+   ops:["MAC (Mandatory)","DAC (Discretionary)","RBAC (Role-based)","Rule-based","ABAC (Attribute-based)"], ok:1,
+   clave:"<b>DAC</b>: the <b>owner</b> of the resource decides, at their own discretion. Flexible, but security depends on each owner.",
+   contra:"In <b>MAC</b> the owner has no say: labels decide. <b>RBAC</b> would grant access through a job role, not through a personal decision by the file's creator.",
+   es:{esc:"La persona que creó una hoja de cálculo decide qué compañeros pueden leerla y cuáles pueden editarla.",
+       ops:["MAC (obligatorio)","DAC (discrecional)","RBAC (por roles)","Basado en reglas","ABAC (por atributos)"],
+       clave:"<b>DAC</b>: decide el <b>propietario</b> del recurso, a su discreción. Flexible, pero la seguridad depende de cada propietario.",
+       contra:"En <b>MAC</b> el propietario no pinta nada: deciden las etiquetas. <b>RBAC</b> daría el acceso por el puesto de trabajo, no por una decisión personal de quien creó el archivo."}},
+
+  {d:"d4",
+   esc:"A new hire is added to the 'Help Desk' group and automatically receives every permission that job needs.",
+   ops:["MAC (Mandatory)","DAC (Discretionary)","RBAC (Role-based)","Rule-based","ABAC (Attribute-based)"], ok:2,
+   clave:"<b>RBAC</b> looks at <b>who you are</b> in the organization: permissions hang from the <b>role</b>, and you inherit them by being assigned to it.",
+   contra:"<b>Rule-based</b> looks at <b>what the rule says</b>, applied to everyone alike. <b>ABAC</b> would combine several properties, not just the role.",
+   es:{esc:"A una persona recién contratada la añaden al grupo 'Help Desk' y recibe automáticamente todos los permisos que ese puesto necesita.",
+       ops:["MAC (obligatorio)","DAC (discrecional)","RBAC (por roles)","Basado en reglas","ABAC (por atributos)"],
+       clave:"<b>RBAC</b> mira <b>quién eres</b> en la organización: los permisos cuelgan del <b>rol</b> y los heredas al asignarte a él.",
+       contra:"El <b>basado en reglas</b> mira <b>qué dice la regla</b>, aplicada igual a todos. <b>ABAC</b> combinaría varias propiedades, no solo el rol."}},
+
+  {d:"d4",
+   esc:"An administrator defines rules on the resource itself, such as 'the lab network can only be reached between 08:00 and 18:00', and they apply equally to everyone.",
+   ops:["MAC (Mandatory)","DAC (Discretionary)","RBAC (Role-based)","Rule-based","ABAC (Attribute-based)"], ok:3,
+   clave:"<b>Rule-based</b>: explicit <b>rules</b> written by an administrator and enforced by the system, like firewall rules. If the question says 'rules', think rule-based.",
+   contra:"<b>RBAC</b> shares the acronym but goes by <b>role</b>. <b>ABAC</b> describes dynamic evaluation of many attributes with no fixed rule mentioned. The difference is the mechanism, not the factors involved.",
+   es:{esc:"Un administrador define reglas sobre el propio recurso, como 'a la red del laboratorio solo se puede acceder entre las 08:00 y las 18:00', y se aplican igual a todo el mundo.",
+       ops:["MAC (obligatorio)","DAC (discrecional)","RBAC (por roles)","Basado en reglas","ABAC (por atributos)"],
+       clave:"<b>Basado en reglas</b>: <b>reglas</b> explícitas escritas por un administrador y aplicadas por el sistema, como las de un firewall. Si el enunciado dice 'rules', piensa en este.",
+       contra:"<b>RBAC</b> comparte sigla pero va por <b>rol</b>. <b>ABAC</b> describe una evaluación dinámica de muchos atributos sin mencionar una regla fija. La diferencia es el mecanismo, no los factores que intervienen."}},
+
+  {d:"d4",
+   esc:"Each request is evaluated dynamically by combining several properties at once: the user's department, the type of device, the location and the time of the request.",
+   ops:["MAC (Mandatory)","DAC (Discretionary)","RBAC (Role-based)","Rule-based","ABAC (Attribute-based)"], ok:4,
+   clave:"<b>ABAC</b>: the decision comes from the <b>context</b> — many <b>attributes</b> weighed together. The most granular model.",
+   contra:"<b>RBAC</b> uses a single property, the role. <b>Rule-based</b> applies a fixed administrator rule to everyone the same way.",
+   es:{esc:"Cada petición se evalúa dinámicamente combinando varias propiedades a la vez: el departamento del usuario, el tipo de dispositivo, la ubicación y la hora de la petición.",
+       ops:["MAC (obligatorio)","DAC (discrecional)","RBAC (por roles)","Basado en reglas","ABAC (por atributos)"],
+       clave:"<b>ABAC</b>: la decisión sale del <b>contexto</b> — muchos <b>atributos</b> sopesados juntos. El modelo más granular.",
+       contra:"<b>RBAC</b> usa una sola propiedad, el rol. El <b>basado en reglas</b> aplica a todos por igual una regla fija del administrador."}},
+
+  {d:"d4",
+   esc:"Administrative logins to the servers are permitted only during the scheduled maintenance window, from 01:00 to 04:00.",
+   ops:["Time-of-day restrictions","Just-in-time permissions"], ok:0,
+   clave:"<b>Time-of-day restrictions</b> answer <b>when</b>: a fixed time window. The word 'scheduled' points here.",
+   contra:"<b>Just-in-time</b> permissions answer <b>for how long</b>: elevated rights granted for one task and revoked when it ends, whatever the hour.",
+   es:{esc:"Los inicios de sesión administrativos en los servidores solo se permiten durante la ventana de mantenimiento programada, de 01:00 a 04:00.",
+       ops:["Restricciones por hora del día","Permisos just-in-time"],
+       clave:"Las <b>restricciones horarias</b> responden a <b>cuándo</b>: una franja fija. La palabra 'programada' (scheduled) apunta aquí.",
+       contra:"Los permisos <b>just-in-time</b> responden a <b>cuánto dura</b>: privilegios elevados concedidos para una tarea y revocados al acabarla, sea la hora que sea."}},
+
+  {d:"d4",
+   esc:"A user signs in to a partner's website with the account they already have at another organization; the website trusts that outside identity provider.",
+   ops:["Federation","SSO"], ok:0,
+   clave:"<b>Federation</b>: trust <b>between different organizations</b>, so credentials from one are accepted by another.",
+   contra:"<b>SSO</b> means authenticating <b>once</b> to reach many services, typically inside the same organization. Federation is what extends that across organizations.",
+   es:{esc:"Un usuario entra en la web de un socio con la cuenta que ya tiene en otra organización; la web confía en ese proveedor de identidad externo.",
+       ops:["Federación","SSO"],
+       clave:"<b>Federación</b>: confianza <b>entre organizaciones distintas</b>, de modo que las credenciales de una se aceptan en otra.",
+       contra:"<b>SSO</b> es autenticarse <b>una vez</b> para llegar a muchos servicios, normalmente dentro de la misma organización. La federación es lo que extiende eso entre organizaciones."}},
+
+  {d:"d4",
+   esc:"A photo-printing app asks permission to access the pictures in your cloud storage account, without ever seeing your password for that account.",
+   ops:["OAuth","SAML","LDAP"], ok:0,
+   clave:"<b>OAuth</b> is an <b>authorization</b> framework: it decides <b>what an application may access</b> on your behalf. It does not authenticate you by itself.",
+   contra:"<b>SAML</b> is an open standard for exchanging <b>authentication</b> and authorization between an identity provider and a service. <b>LDAP</b> is a protocol for querying a <b>directory</b> of users and devices.",
+   es:{esc:"Una aplicación de impresión de fotos pide permiso para acceder a las imágenes de tu cuenta de almacenamiento en la nube, sin llegar a ver nunca tu contraseña de esa cuenta.",
+       ops:["OAuth","SAML","LDAP"],
+       clave:"<b>OAuth</b> es un marco de <b>autorización</b>: decide <b>a qué puede acceder una aplicación</b> en tu nombre. Por sí solo no te autentica.",
+       contra:"<b>SAML</b> es un estándar abierto para intercambiar <b>autenticación</b> y autorización entre un proveedor de identidad y un servicio. <b>LDAP</b> es un protocolo para consultar un <b>directorio</b> de usuarios y equipos."}},
+
+  // ---------- Dominio 4 · Operaciones: Wi-Fi, vulnerabilidades, correo, pruebas ----------
+  {d:"d4",
+   esc:"Each employee connects to the office Wi-Fi with their own username and password, which the access point checks against a central authentication server.",
+   ops:["Enterprise mode (802.1X)","Personal mode (pre-shared key)"], ok:0,
+   clave:"<b>Enterprise</b>: <b>individual</b> credentials validated by a <b>RADIUS</b> server. It is 802.1X applied to Wi-Fi.",
+   contra:"<b>Personal</b> mode uses a <b>pre-shared key</b>: one password that everyone shares, so you can't tell users apart or remove just one of them.",
+   es:{esc:"Cada empleado se conecta al Wi-Fi de la oficina con su propio usuario y contraseña, que el punto de acceso comprueba contra un servidor central de autenticación.",
+       ops:["Modo Enterprise (802.1X)","Modo Personal (clave precompartida)"],
+       clave:"<b>Enterprise</b>: credenciales <b>individuales</b> validadas por un servidor <b>RADIUS</b>. Es 802.1X aplicado al Wi-Fi.",
+       contra:"El modo <b>Personal</b> usa una <b>clave precompartida</b>: una contraseña que comparten todos, así que no distingues usuarios ni puedes quitar el acceso solo a uno."}},
+
+  {d:"d4",
+   esc:"A newly published vulnerability is given a score of 9.8 out of 10 to express how severe it is.",
+   ops:["CVSS","CVE"], ok:0,
+   clave:"<b>CVSS</b> is the <b>score</b> (0–10) that measures severity.",
+   contra:"<b>CVE</b> is the <b>name</b>: the unique identifier of the vulnerability (CVE-year-number). CVE tells you which one; CVSS tells you how bad.",
+   es:{esc:"A una vulnerabilidad recién publicada se le asigna una puntuación de 9,8 sobre 10 para expresar su gravedad.",
+       ops:["CVSS","CVE"],
+       clave:"<b>CVSS</b> es la <b>nota</b> (0–10) que mide la gravedad.",
+       contra:"<b>CVE</b> es el <b>nombre</b>: el identificador único de la vulnerabilidad (CVE-año-número). CVE te dice cuál; CVSS te dice cómo de grave."}},
+
+  {d:"d4",
+   esc:"A tool checks every host for known weaknesses and produces a report, without attempting to exploit any of them.",
+   ops:["Vulnerability scan","Penetration test"], ok:0,
+   clave:"A <b>vulnerability scan</b> <b>detects but does not exploit</b>. Usually automated and minimally invasive.",
+   contra:"A <b>penetration test</b> <b>does exploit</b> the weaknesses to prove real impact, and needs formal authorization and rules of engagement.",
+   es:{esc:"Una herramienta revisa todos los equipos en busca de debilidades conocidas y genera un informe, sin intentar explotar ninguna.",
+       ops:["Escaneo de vulnerabilidades","Prueba de penetración (pentest)"],
+       clave:"Un <b>escaneo de vulnerabilidades</b> <b>detecta pero no explota</b>. Suele ser automático y poco invasivo.",
+       contra:"Un <b>pentest</b> <b>sí explota</b> las debilidades para demostrar impacto real, y necesita autorización formal y reglas de compromiso."}},
+
+  {d:"d4",
+   esc:"A DNS TXT record lists which mail servers are authorized to send email on behalf of the domain.",
+   ops:["SPF","DKIM","DMARC"], ok:0,
+   clave:"<b>SPF</b> (Sender Policy Framework) = the <b>list of authorized sending servers</b>, published in DNS.",
+   contra:"<b>DKIM</b> adds a <b>digital signature</b> to each message. <b>DMARC</b> tells receivers <b>what to do</b> when SPF or DKIM fail.",
+   es:{esc:"Un registro TXT de DNS enumera qué servidores de correo están autorizados a enviar correo en nombre del dominio.",
+       ops:["SPF","DKIM","DMARC"],
+       clave:"<b>SPF</b> (Sender Policy Framework) = la <b>lista de servidores emisores autorizados</b>, publicada en DNS.",
+       contra:"<b>DKIM</b> añade una <b>firma digital</b> a cada mensaje. <b>DMARC</b> dice a los receptores <b>qué hacer</b> cuando SPF o DKIM fallan."}},
+
+  {d:"d4",
+   esc:"A DNS record tells receiving servers what to do with messages that fail the sender checks — accept, quarantine or reject — and where to send reports.",
+   ops:["SPF","DKIM","DMARC"], ok:2,
+   clave:"<b>DMARC</b> = the <b>policy</b> on top of SPF and DKIM: none, quarantine or reject, plus reporting back to the domain owner.",
+   contra:"<b>SPF</b> only lists authorized servers. <b>DKIM</b> only signs messages. Neither says what to do with a failure; DMARC does.",
+   es:{esc:"Un registro de DNS indica a los servidores receptores qué hacer con los mensajes que no pasan las comprobaciones del remitente —aceptar, poner en cuarentena o rechazar— y adónde enviar informes.",
+       ops:["SPF","DKIM","DMARC"],
+       clave:"<b>DMARC</b> = la <b>política</b> que va encima de SPF y DKIM: none, quarantine o reject, más informes al propietario del dominio.",
+       contra:"<b>SPF</b> solo lista servidores autorizados. <b>DKIM</b> solo firma mensajes. Ninguno dice qué hacer ante un fallo; DMARC sí."}},
+
+  {d:"d4",
+   esc:"The response team sits around a table and talks through how they would handle a hypothetical ransomware outbreak. No systems are touched.",
+   ops:["Tabletop exercise","Simulation"], ok:0,
+   clave:"<b>Tabletop</b>: a <b>discussion</b> of the steps, with no real actions. Cheap and quick.",
+   contra:"A <b>simulation</b> actually <b>performs</b> a test event, such as sending a fake phishing email to staff to see who clicks.",
+   es:{esc:"El equipo de respuesta se sienta alrededor de una mesa y repasa de palabra cómo gestionaría un brote hipotético de ransomware. No se toca ningún sistema.",
+       ops:["Ejercicio de mesa (tabletop)","Simulación"],
+       clave:"<b>Tabletop</b>: una <b>discusión</b> de los pasos, sin acciones reales. Barato y rápido.",
+       contra:"Una <b>simulación</b> <b>ejecuta</b> de verdad un evento de prueba, como enviar un correo de phishing falso a la plantilla para ver quién hace clic."}},
+
+  // ---------- Dominio 3 · Arquitectura: resiliencia e infraestructura ----------
+  {d:"d3",
+   esc:"A duplicate data center, fully equipped and constantly synchronized with production, that can take over within minutes.",
+   ops:["Hot site","Warm site","Cold site"], ok:0,
+   clave:"<b>Hot site</b>: an <b>exact replica</b>, with hardware and current data ready. Fastest recovery, highest cost.",
+   contra:"A <b>cold site</b> is an empty building: no equipment, no data. A <b>warm site</b> sits in between: some equipment in place, but data and extra hardware must be brought in.",
+   es:{esc:"Un centro de datos duplicado, totalmente equipado y sincronizado constantemente con producción, que puede tomar el relevo en minutos.",
+       ops:["Hot site","Warm site","Cold site"],
+       clave:"<b>Hot site</b>: una <b>réplica exacta</b>, con hardware y datos al día listos. La recuperación más rápida y el coste más alto.",
+       contra:"Un <b>cold site</b> es un edificio vacío: sin equipos ni datos. Un <b>warm site</b> queda en medio: hay algo de equipamiento, pero hay que llevar los datos y el hardware que falte."}},
+
+  {d:"d3",
+   esc:"A recovery location with power and cooling but no equipment and no data; everything has to be brought in after the disaster.",
+   ops:["Hot site","Warm site","Cold site"], ok:2,
+   clave:"<b>Cold site</b>: just the <b>empty space</b>. Cheapest, slowest to get running.",
+   contra:"A <b>hot site</b> is ready to go immediately. A <b>warm site</b> already has racks and some equipment, so it needs less time than a cold one.",
+   es:{esc:"Una ubicación de recuperación con electricidad y refrigeración pero sin equipos ni datos; todo hay que llevarlo después del desastre.",
+       ops:["Hot site","Warm site","Cold site"],
+       clave:"<b>Cold site</b>: solo el <b>espacio vacío</b>. El más barato y el más lento de poner en marcha.",
+       contra:"Un <b>hot site</b> está listo al instante. Un <b>warm site</b> ya tiene racks y algo de equipo, así que necesita menos tiempo que uno frío."}},
+
+  {d:"d3",
+   esc:"An image captures the complete state of a virtual machine at one moment in time, so it can be rolled back to exactly that point.",
+   ops:["Snapshot","Replication","Journaling"], ok:0,
+   clave:"<b>Snapshot</b>: a <b>point-in-time</b> picture, common with virtual machines. Later snapshots store only what changed.",
+   contra:"<b>Replication</b> keeps a copy <b>continuously synchronized</b> in another location, close to real time. <b>Journaling</b> writes each change to a log first, so a write interrupted by a power loss can be recovered.",
+   es:{esc:"Una imagen captura el estado completo de una máquina virtual en un instante, para poder volver exactamente a ese punto.",
+       ops:["Snapshot (instantánea)","Replicación","Journaling"],
+       clave:"<b>Snapshot</b>: una foto <b>en un punto del tiempo</b>, habitual en máquinas virtuales. Las instantáneas posteriores solo guardan lo que cambió.",
+       contra:"La <b>replicación</b> mantiene una copia <b>sincronizada de forma continua</b> en otra ubicación, casi en tiempo real. El <b>journaling</b> escribe cada cambio primero en un registro, para poder recuperar una escritura interrumpida por un corte de luz."}},
+
+  {d:"d3",
+   esc:"A battery unit keeps the servers running for a few minutes during a power cut, long enough to shut down cleanly or for another power source to start.",
+   ops:["UPS","Generator"], ok:0,
+   clave:"<b>UPS</b> (Uninterruptible Power Supply): <b>short-term</b> battery power that kicks in instantly.",
+   contra:"A <b>generator</b> provides <b>long-term</b> power from fuel, but takes time to start. They are used together: the UPS bridges the gap until the generator is running.",
+   es:{esc:"Una unidad de baterías mantiene los servidores funcionando unos minutos durante un corte de luz, lo justo para apagar ordenadamente o para que arranque otra fuente de energía.",
+       ops:["SAI (UPS)","Generador"],
+       clave:"<b>UPS</b> (SAI, sistema de alimentación ininterrumpida): energía de batería <b>a corto plazo</b> que entra al instante.",
+       contra:"Un <b>generador</b> da energía <b>a largo plazo</b> con combustible, pero tarda en arrancar. Se usan juntos: el SAI cubre el hueco hasta que el generador está en marcha."}},
+
+  {d:"d3",
+   esc:"Administrators first connect over SSH to one hardened device in the screened subnet, and only from there can they reach the internal servers.",
+   ops:["Jump server","Forward proxy","VPN concentrator"], ok:0,
+   clave:"A <b>jump server</b> is the single, hardened <b>stepping stone</b> for <b>administrative access</b> into a protected network.",
+   contra:"A <b>forward proxy</b> relays users' <b>outbound web requests</b> to the internet. A <b>VPN concentrator</b> terminates encrypted tunnels from remote users.",
+   es:{esc:"Los administradores se conectan primero por SSH a un único equipo bastionado en la screened subnet, y solo desde ahí pueden llegar a los servidores internos.",
+       ops:["Servidor de salto (jump server)","Proxy directo (forward proxy)","Concentrador VPN"],
+       clave:"Un <b>jump server</b> es el único <b>punto de paso</b>, bastionado, para el <b>acceso administrativo</b> a una red protegida.",
+       contra:"Un <b>forward proxy</b> reenvía a internet las <b>peticiones web salientes</b> de los usuarios. Un <b>concentrador VPN</b> termina los túneles cifrados de los usuarios remotos."}},
+
+  {d:"d3",
+   esc:"A device sits in front of the company's web servers and receives requests from internet users on behalf of those servers.",
+   ops:["Reverse proxy","Forward proxy"], ok:0,
+   clave:"A <b>reverse proxy</b> protects the <b>servers</b>: traffic comes <b>in</b> from the internet and it answers for them.",
+   contra:"A <b>forward proxy</b> protects the <b>users</b>: internal clients go <b>out</b> to the internet through it.",
+   es:{esc:"Un equipo se coloca delante de los servidores web de la empresa y recibe las peticiones de los usuarios de internet en nombre de esos servidores.",
+       ops:["Proxy inverso (reverse proxy)","Proxy directo (forward proxy)"],
+       clave:"Un <b>proxy inverso</b> protege a los <b>servidores</b>: el tráfico <b>entra</b> desde internet y él responde por ellos.",
+       contra:"Un <b>proxy directo</b> protege a los <b>usuarios</b>: los clientes internos <b>salen</b> a internet a través de él."}},
+
+  {d:"d3",
+   esc:"A device inspects HTTP and HTTPS conversations specifically to block SQL injection and cross-site scripting aimed at one web application.",
+   ops:["WAF","NGFW","UTM"], ok:0,
+   clave:"A <b>WAF</b> (Web Application Firewall) applies rules to <b>web conversations</b> to protect a <b>web application</b> from attacks like SQLi and XSS.",
+   contra:"An <b>NGFW</b> (layer 7 firewall) controls traffic by application for the <b>whole network</b>. A <b>UTM</b> is an all-in-one appliance: firewall, IPS, URL filter, antimalware and more in one box.",
+   es:{esc:"Un equipo inspecciona las conversaciones HTTP y HTTPS específicamente para bloquear inyección SQL y cross-site scripting dirigidos a una aplicación web.",
+       ops:["WAF","NGFW","UTM"],
+       clave:"Un <b>WAF</b> (firewall de aplicaciones web) aplica reglas a las <b>conversaciones web</b> para proteger una <b>aplicación web</b> de ataques como SQLi y XSS.",
+       contra:"Un <b>NGFW</b> (firewall de capa 7) controla el tráfico por aplicación para <b>toda la red</b>. Un <b>UTM</b> es un equipo todo en uno: firewall, IPS, filtro de URL, antimalware y más en una caja."}},
+
+  {d:"d3",
+   esc:"Several applications run isolated from one another on the same host while sharing that host's single operating system kernel.",
+   ops:["Containers","Virtual machines"], ok:0,
+   clave:"<b>Containers</b> <b>share the host's kernel</b>: each one carries only the application and its dependencies. Light and fast.",
+   contra:"Each <b>virtual machine</b> runs its <b>own complete guest OS</b> on top of a hypervisor. Stronger isolation, much heavier.",
+   es:{esc:"Varias aplicaciones se ejecutan aisladas entre sí en el mismo equipo mientras comparten el único kernel del sistema operativo de ese equipo.",
+       ops:["Contenedores","Máquinas virtuales"],
+       clave:"Los <b>contenedores</b> <b>comparten el kernel del anfitrión</b>: cada uno lleva solo la aplicación y sus dependencias. Ligeros y rápidos.",
+       contra:"Cada <b>máquina virtual</b> ejecuta su <b>propio sistema operativo invitado completo</b> sobre un hipervisor. Más aislamiento, mucho más peso."}},
+
+  {d:"d3",
+   esc:"The control network of a power plant has no cable or wireless link of any kind to the corporate network or to the internet.",
+   ops:["Air gap (physical isolation)","VLAN (logical segmentation)"], ok:0,
+   clave:"<b>Air gap</b>: <b>physical</b> separation. No connection exists, so nothing can cross without someone carrying it.",
+   contra:"A <b>VLAN</b> separates networks <b>logically</b> on shared hardware; the devices still plug into the same switches and a misconfiguration can join them.",
+   es:{esc:"La red de control de una central eléctrica no tiene ningún enlace, ni por cable ni inalámbrico, con la red corporativa ni con internet.",
+       ops:["Air gap (aislamiento físico)","VLAN (segmentación lógica)"],
+       clave:"<b>Air gap</b>: separación <b>física</b>. No existe conexión, así que nada cruza si alguien no lo lleva en mano.",
+       contra:"Una <b>VLAN</b> separa redes de forma <b>lógica</b> sobre hardware compartido; los equipos siguen enchufados a los mismos switches y un error de configuración puede unirlas."}}
 ];
 
 /* ---------- Identidad estable de cada pregunta (para repetición espaciada) ---------- */
@@ -1154,6 +1873,30 @@ $("btnAdd").addEventListener("click", function(){
 var INTERVALOS_DIAS = [0, 1, 3, 7, 16];   // caja 0 = vence ya; caja 4 = repasado cada ~16 días
 function leerStats(){ try { return JSON.parse(localStorage.getItem(CLAVE_STATS)) || {}; } catch(e){ return {}; } }
 function guardarStats(s){ try { localStorage.setItem(CLAVE_STATS, JSON.stringify(s)); } catch(e){} }
+
+/* Tarjetas cuyo id cambió al corregir su escenario, sus opciones o su dominio.
+   El id sale de un hash de esos tres campos, así que sin esta tabla perderían su historial de repaso.
+   id antiguo -> id nuevo y dominio actual. */
+var MIGRACIONES = {
+  "q16gc7n7":{id:"qrrragk",  d:"d4"},   // RBAC vs ABAC: D3 -> D4
+  "qcxh69v": {id:"q1gkcwg4", d:"d4"},   // MFA vs SSO: D3 -> D4
+  "q147pmt5":{id:"qjlrlce",  d:"d3"},   // DMZ -> Screened subnet (DMZ)
+  "q14g65lk":{id:"q1tfdc0a", d:"d4"},   // pasos de IR: 7 pasos de CompTIA
+  "q1juku3h":{id:"q11u9m9m", d:"d3"},   // backups: D4 -> D3
+  "q1jm7096":{id:"ql8924u",  d:"d1"},   // control compensatorio: D5 -> D1
+  "qf8rgrs": {id:"q8vwyco",  d:"d4"}    // CYOD: escenario corregido
+};
+function migrarStats(){
+  var s = leerStats(), cambio = false;
+  Object.keys(MIGRACIONES).forEach(function(viejo){
+    if (!s[viejo]) return;
+    var m = MIGRACIONES[viejo];
+    if (!s[m.id]){ s[m.id] = s[viejo]; s[m.id].d = m.d; }
+    delete s[viejo];
+    cambio = true;
+  });
+  if (cambio) guardarStats(s);
+}
 function registrarResultado(qid, dominio, acierto){
   var s = leerStats();
   var e = s[qid] || {caja:0, vence:0, vistas:0, aciertos:0, d:dominio};
@@ -1167,7 +1910,10 @@ function registrarResultado(qid, dominio, acierto){
 function statsPorDominio(){
   var s = leerStats(), agg = {}, ahora = Date.now();
   Object.keys(DOMINIOS).forEach(function(k){ agg[k] = {vistas:0, aciertos:0, due:0}; });
+  var vigentes = {};                       // solo cuentan las tarjetas que siguen existiendo
+  CATALOGO.concat(mios()).forEach(function(q){ vigentes[idDe(q)] = true; });
   Object.keys(s).forEach(function(qid){
+    if (!vigentes[qid]) return;
     var e = s[qid], dom = e.d;
     if (!agg[dom]) agg[dom] = {vistas:0, aciertos:0, due:0};
     agg[dom].vistas += e.vistas; agg[dom].aciertos += e.aciertos;
@@ -1216,7 +1962,7 @@ $("btnTodos").addEventListener("click", function(){
 /* ---------- Selector de modo de estudio ---------- */
 var TEXTOS_MODO = {
   libre:  "Preguntas al azar de los dominios que elijas. Sin memoria entre sesiones.",
-  repaso: "Prioriza lo que fallaste o hace tiempo que no repasas, dentro de los dominios elegidos. Si no hay nada pendiente, rellena con preguntas al azar.",
+  repaso: "Primero lo que fallaste, luego lo que toca repasar y después lo que aún no has visto, dentro de los dominios elegidos. Si no hay nada pendiente, rellena con preguntas al azar.",
   examen: "Sin corrección hasta el final, con tiempo limitado, y usando todos los dominios: ignora el filtro de abajo, como el examen real.",
   calculo:"Ejercicios de cálculo generados al vuelo, con valores distintos cada vez: SLE, ALE, y si compensa invertir. Necesitarás una calculadora."
 };
@@ -1293,13 +2039,18 @@ $("btnEmpezar").addEventListener("click", function(){
     iniciarReloj(ronda.length * 60);
   } else if (MODO_ESTUDIO === "repaso"){
     var ahora = Date.now(), stats = leerStats();
-    var conDue = pool.map(function(q){
+    // Prioridad: 1) falladas (caja 0), 2) vencidas de las demás cajas, 3) nunca vistas.
+    // Dentro de 1 y 2, lo más atrasado primero; las nunca vistas, al azar.
+    var falladas = [], vencidas = [], nuevas = [];
+    pool.forEach(function(q){
       var e = stats[idDe(q)];
-      return {q:q, vence: e ? e.vence : 0};
+      if (!e || !e.vistas) nuevas.push(q);
+      else if (e.vence <= ahora) (e.caja === 0 ? falladas : vencidas).push({q:q, vence:e.vence});
     });
-    var pendientes = conDue.filter(function(x){ return x.vence <= ahora; });
-    pendientes.sort(function(a,b){ return a.vence - b.vence; });   // lo más atrasado, primero
-    var elegidos = pendientes.slice(0, 20).map(function(x){ return x.q; });
+    var porVence = function(a,b){ return a.vence - b.vence; };
+    falladas.sort(porVence); vencidas.sort(porVence);
+    var elegidos = falladas.concat(vencidas).map(function(x){ return x.q; })
+                     .concat(barajar(nuevas)).slice(0, 20);
     if (elegidos.length < 8){
       var resto = barajar(pool.filter(function(q){ return elegidos.indexOf(q)===-1; }));
       elegidos = elegidos.concat(resto.slice(0, 8 - elegidos.length));
@@ -1715,7 +2466,97 @@ function esc(s){
   return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
 }
 
+/* ============================================================
+   COPIA DE SEGURIDAD · exportar e importar el progreso
+   Todo se queda en un archivo .json en el dispositivo: no se envía a ningún sitio.
+   ============================================================ */
+var ID_APP = "confundibles-securityplus";
+
+$("btnExportar").addEventListener("click", function(){
+  var datos = {app:ID_APP, version:1, fecha:new Date().toISOString(),
+               stats:leerStats(), mios:mios(), calc:leerCalcStats()};
+  var blob = new Blob([JSON.stringify(datos, null, 2)], {type:"application/json"});
+  var url = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = url;
+  a.download = "confundibles-progreso-" + datos.fecha.slice(0,10) + ".json";
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+  $("msgCopia").textContent = "Exportado: " + Object.keys(datos.stats).length + " tarjetas con historial y " +
+    datos.mios.length + " confundibles propios.";
+});
+
+/* Un archivo importado es contenido ajeno: se normaliza campo a campo antes de guardarlo. */
+function soloNegritas(t){               // deja <b> e <i>; cualquier otra etiqueta queda como texto
+  return String(t).replace(/<(?!\/?[bi]>)/g, "&lt;");
+}
+function entero(v, min, max){
+  var n = Math.floor(Number(v));
+  if (isNaN(n)) n = min;
+  return Math.max(min, Math.min(max, n));
+}
+function normalizarCopia(d){
+  if (!d || typeof d !== "object" || d.app !== ID_APP) return null;
+  if (!d.stats || typeof d.stats !== "object" || Array.isArray(d.stats) || !Array.isArray(d.mios)) return null;
+  var out = {stats:{}, mios:[], calc:null, fecha: String(d.fecha || "").slice(0,10)};
+
+  Object.keys(d.stats).forEach(function(qid){
+    var e = d.stats[qid];
+    if (!/^q[0-9a-z]+$/.test(qid) || !e || typeof e !== "object") return;
+    var vistas = entero(e.vistas, 0, 1e6);
+    out.stats[qid] = {
+      caja: entero(e.caja, 0, INTERVALOS_DIAS.length-1),
+      vence: entero(e.vence, 0, 1e14),
+      vistas: vistas,
+      aciertos: entero(e.aciertos, 0, vistas),
+      d: (DOMINIOS[e.d] || e.d === "mio") ? e.d : "mio"
+    };
+  });
+
+  d.mios.forEach(function(m){
+    if (!m || typeof m.esc !== "string" || !Array.isArray(m.ops) || m.ops.length !== 2) return;
+    if (typeof m.clave !== "string" || (m.ok !== 0 && m.ok !== 1)) return;
+    out.mios.push({d:"mio", esc:m.esc, ops:[String(m.ops[0]), String(m.ops[1])], ok:m.ok,
+                   clave:soloNegritas(m.clave), contra:soloNegritas(m.contra || "Confundible añadido por ti.")});
+  });
+
+  if (d.calc && typeof d.calc === "object"){
+    out.calc = {};
+    ["sle","ale","dec"].forEach(function(k){
+      out.calc[k+"I"] = entero(d.calc[k+"I"], 0, 1e6);
+      out.calc[k+"A"] = entero(d.calc[k+"A"], 0, out.calc[k+"I"]);
+    });
+  }
+  return out;
+}
+
+$("btnImportar").addEventListener("click", function(){ $("inImportar").click(); });
+$("inImportar").addEventListener("change", function(){
+  var entrada = this, archivo = entrada.files[0];
+  if (!archivo) return;
+  var lector = new FileReader();
+  lector.onload = function(){
+    var bruto = null;
+    try { bruto = JSON.parse(lector.result); } catch(e){}
+    var copia = normalizarCopia(bruto);
+    entrada.value = "";
+    if (!copia){ $("msgCopia").textContent = "Ese archivo no es una copia de seguridad de esta herramienta."; return; }
+    var n = Object.keys(copia.stats).length;
+    if (!confirm("Vas a sustituir el progreso y los confundibles propios de este navegador por los de la copia" +
+                 (copia.fecha ? " del " + copia.fecha : "") + " (" + n + " tarjetas con historial, " +
+                 copia.mios.length + " confundibles propios). ¿Continuar?")) return;
+    guardarStats(copia.stats);
+    guardarMios(copia.mios);
+    if (copia.calc) guardarCalcStats(copia.calc);
+    migrarStats();
+    pintarMios(); pintarStats(); pintarCalcProgreso();
+    $("msgCopia").textContent = "Importado: " + n + " tarjetas con historial y " + copia.mios.length + " confundibles propios.";
+  };
+  lector.readAsText(archivo);
+});
+
 /* ---------- Arranque ---------- */
+migrarStats();
 pintarFiltros();
 pintarMios();
 pintarStats();
